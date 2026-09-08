@@ -1,23 +1,14 @@
-# AddCam Web Flasher V5.1 — GoPro-inspired DE/EN
+# AddCam Web Flasher V5.3
 
-Changes:
-- Smaller feature media area.
-- More GoPro-inspired rhythm:
-  - bold condensed-feeling headline hierarchy
-  - centered feature headline
-  - large media block
-  - rounded feature tab rail
-  - descriptive text below the media
-- No proprietary GoPro font or assets are copied; system fonts are used to approximate the visual weight.
-- Added EN / DE language switch in the sticky top navigation.
-- Both English and German translations are already included for major page copy and every feature description.
-- Feature texts are substantially more detailed.
-- Interactive OSD now has two controls:
-  - DRONE ON / OFF
-  - REC / STOP
-- V1/V2 comparison explicitly explains:
-  - V1 OSD layout/position is configured in the AddCam Web App.
-  - V2 OSD layout/position is configured in the Betaflight OSD tab.
-- Existing stronger orange/blue background motion retained.
-- Flasher remains before Features.
-- Existing welcome modal and fixed Discord / Instagram / Support links retained.
+Fixes:
+- BUY ME A COFFEE is now hard-coded English and is no longer affected by language switching.
+- Navigation and feature tabs are now translated where appropriate.
+- V1/V2 dynamic comparison content now switches language too, not only the static headings.
+- V1/V2 signal-path note, titles, specs, guide link text and OSD setup labels are translated in German.
+- Feature tab labels such as Date Sync and Fast Pairing translate in German.
+- OSD DRONE OFF state now matches the actual AddCam wait-for-FC state:
+  ADDCAM WAIT FC
+  REC --:--
+  VIDEO ---
+  BAT --% SD --
+- REC button is disabled while the drone/FC is off.

@@ -112,3 +112,116 @@ h1,h2,h3,.feature-gallery-title,.feature-detail h3{
   .feature-detail p{font-size:16px}
   .mini-controls{flex-direction:column}
 }
+
+/* V5.2 — stronger GoPro-style editorial structure */
+.eyebrow,.site-nav a,.nav-pill,.switch-btn,.feature-tab,.guide-card .kicker{
+  text-transform:uppercase;
+}
+.section-head h2{
+  text-transform:uppercase;
+  max-width:720px;
+  line-height:.91;
+}
+.section-head{
+  align-items:end;
+  gap:60px;
+}
+section{scroll-margin-top:90px}
+#compare .section-head{min-height:240px}
+#docs .section-head{min-height:220px}
+#support .section-head{min-height:220px}
+
+/* prevent oversized headings from colliding with sticky header */
+.section-shell{padding-top:105px}
+.hero{padding-top:calc(var(--nav-h) + 60px)}
+@media(max-width:900px){.section-shell{padding-top:82px}.section-head{gap:24px}}
+
+/* Fixed equal-height V1/V2 content so switching no longer jumps */
+.difference-grid{align-items:stretch}
+.difference-copy,.signal-card{min-height:486px}
+.difference-copy>p{min-height:112px}
+.signal-card>p{min-height:78px}
+.spec-grid{margin-top:auto}
+.difference-copy{display:flex;flex-direction:column}
+.signal-card{display:flex;flex-direction:column;justify-content:center}
+
+/* More product-page rhythm: large isolated blocks, less dashboard feeling */
+#features{padding-top:110px;padding-bottom:120px}
+.feature-gallery-title{max-width:780px;text-transform:uppercase}
+.feature-detail h3{text-transform:uppercase}
+.feature-detail p{max-width:780px}
+#cameras,#docs,#support{padding-top:120px;padding-bottom:120px}
+
+/* Addpex editorial promo */
+.addpex-promo{
+  margin-top:90px;
+  padding-top:70px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:64px;
+  align-items:center;
+}
+.addpex-media{
+  min-height:390px;
+  background:linear-gradient(135deg,#11151a,#07090b);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.addpex-placeholder{
+  width:72%;
+  aspect-ratio:16/9;
+  border:1px solid #343941;
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:10px;
+  font:900 22px var(--headline-font);
+  letter-spacing:.04em;
+}
+.addpex-placeholder small{font-size:10px;color:#7e8793}
+.addpex-copy h3{
+  font:900 clamp(42px,5vw,72px)/.95 var(--headline-font);
+  letter-spacing:-.05em;
+  margin:18px 0 22px;
+}
+.addpex-copy p{font-size:18px;line-height:1.6;color:#b3bac4;margin-bottom:28px;max-width:500px}
+
+/* room for 4 fixed social cards */
+.social-dock{gap:8px}
+.social-dock a{min-width:214px}
+@media(max-width:900px){
+ .addpex-promo{grid-template-columns:1fr;gap:30px}
+ .addpex-media{min-height:280px}
+ .difference-copy,.signal-card{min-height:auto}
+ .difference-copy>p,.signal-card>p{min-height:auto}
+}
+
+
+/* V5.3 translation + OSD-off corrections */
+.feature-osd-screen.osd-powered-off{
+  opacity:1;
+}
+.feature-osd-screen.osd-powered-off span{
+  color:#f4f4f4;
+  opacity:.72;
+}
+.feature-osd-screen.osd-powered-off span:first-child{
+  opacity:1;
+}
+.lang-switch + .nav-pill,
+.nav-actions .nav-pill{
+  white-space:nowrap;
+}
+
+/* Keep BUY ME A COFFEE as brand wording in every language */
+.nav-actions a[href*="paypal.me"]{
+  text-transform:uppercase;
+}
+
+/* Avoid untranslated-feeling mixed case in tabs/nav */
+.feature-tab span,
+.site-nav nav span{
+  text-transform:uppercase;
+}

@@ -10,16 +10,20 @@
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
 const translations={
 en:{
+navFlasher:'FLASHER',navCompare:'V1 / V2',navFeatures:'FEATURES',navCameras:'CAMERAS',navGuides:'GUIDES',
+tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATE SYNC',tabPairing:'FAST PAIRING',tabOsd:'LIVE OSD',tabApp:'WEB APP',
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM ADDCAM',addpexTitle:'MEET ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
 },
 de:{
-coffee:'KAFFEE AUSGEBEN',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
+navFlasher:'FLASHER',navCompare:'V1 / V2',navFeatures:'FEATURES',navCameras:'KAMERAS',navGuides:'ANLEITUNGEN',
+tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATUM & UHRZEIT',tabPairing:'SCHNELLES PAIRING',tabOsd:'LIVE OSD',tabApp:'WEB APP',
+coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'MEHR VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
 }};
 const featureTranslations={
 en:features,
@@ -45,6 +49,8 @@ function applyLanguage(lang){
    document.getElementById('featureText').textContent=f.text;
    document.getElementById('featureMeta').textContent=f.meta;
  }
+ const activeVersion=document.querySelector('[data-select].active')?.dataset.select || document.documentElement.dataset.version || 'v2';
+ setVersion(activeVersion);
  localStorage.setItem('addcamLang',lang);
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
@@ -81,18 +87,18 @@ applyLanguage(savedLang);
 <header class="site-nav shell">
   <a class="brand" href="#top"><img class="brand-icon" src="assets/addcam-logo.svg" alt=""><img class="brand-word" src="assets/addcam-wordmark.svg" alt="AddCam"></a>
   <nav>
-    <a href="#flasher">FLASHER</a>
-    <a href="#difference">V1 / V2</a>
-    <a href="#features">FEATURES</a>
-    <a href="#cameras">CAMERAS</a>
-    <a href="#docs">GUIDES</a>
+    <a href="#flasher"><span data-i18n="navFlasher">FLASHER</span></a>
+    <a href="#difference"><span data-i18n="navCompare">V1 / V2</span></a>
+    <a href="#features"><span data-i18n="navFeatures">FEATURES</span></a>
+    <a href="#cameras"><span data-i18n="navCameras">CAMERAS</span></a>
+    <a href="#docs"><span data-i18n="navGuides">GUIDES</span></a>
   </nav>
   <div class="nav-actions">
     <div class="lang-switch" aria-label="Language">
       <button class="lang-btn active" data-lang="en">EN</button>
       <button class="lang-btn" data-lang="de">DE</button>
     </div>
-    <a class="nav-pill" data-i18n="coffee" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
+    <a class="nav-pill" data-i18n-static="coffee" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
     <a class="nav-pill" href="https://github.com/Addpex" target="_blank" rel="noopener">SOURCE</a>
   </div>
 </header>
@@ -122,7 +128,7 @@ applyLanguage(savedLang);
       <div><small>ADDCAM INSTALLER</small><strong id="consoleVersion">V2 · NATIVE OSD</strong></div>
       <div class="live"><i></i> READY FOR FIRMWARE</div>
     </div>
-    <div class="switch-label"><span data-i18n="selectAddCam">SELECT YOUR ADDCAM</span></div>
+    <div class="switch-label"><span data-i18n="selectAddCam"><span data-i18n="selectAddCam">SELECT YOUR ADDCAM</span></span></div>
     <div class="version-switch">
       <button class="version-card" data-select="v1"><span>01</span><strong>AddCam V1</strong><small>DISPLAYPORT</small></button>
       <button class="version-card active" data-select="v2"><span>02</span><strong>AddCam V2</strong><small>NATIVE OSD</small></button>
@@ -172,7 +178,7 @@ applyLanguage(savedLang);
 
 <section id="features" class="feature-gallery">
   <div class="shell">
-    <div class="feature-kicker">ADDCAM FEATURES</div>
+    <div class="feature-kicker"><span data-i18n="eyFeatures">ADDCAM FEATURES</span></div>
     <h2 class="feature-gallery-title"><span data-i18n="featuresTitle1">Built for the moment</span><br><span data-i18n="featuresTitle2">before you arm.</span></h2>
 
     <div class="feature-media">
@@ -192,13 +198,13 @@ applyLanguage(savedLang);
     </div>
 
     <div class="feature-tabs" role="tablist">
-      <button class="feature-tab active" data-feature="stickcam">STICKCAM</button>
-      <button class="feature-tab" data-feature="arm">RECORD BY ARM</button>
-      <button class="feature-tab" data-feature="presets">GOPRO PRESETS</button>
-      <button class="feature-tab" data-feature="date">DATE SYNC</button>
-      <button class="feature-tab" data-feature="pairing">FAST PAIRING</button>
-      <button class="feature-tab" data-feature="osd">LIVE OSD</button>
-      <button class="feature-tab" data-feature="app">WEB APP</button>
+      <button class="feature-tab active" data-feature="stickcam"><span data-i18n="tabStickcam">STICKCAM</span></button>
+      <button class="feature-tab" data-feature="arm"><span data-i18n="tabArm">RECORD BY ARM</span></button>
+      <button class="feature-tab" data-feature="presets"><span data-i18n="tabPresets">GOPRO PRESETS</span></button>
+      <button class="feature-tab" data-feature="date"><span data-i18n="tabDate">DATE SYNC</span></button>
+      <button class="feature-tab" data-feature="pairing"><span data-i18n="tabPairing">FAST PAIRING</span></button>
+      <button class="feature-tab" data-feature="osd"><span data-i18n="tabOsd">LIVE OSD</span></button>
+      <button class="feature-tab" data-feature="app"><span data-i18n="tabApp">WEB APP</span></button>
     </div>
 
     <div class="feature-detail">
@@ -236,6 +242,21 @@ applyLanguage(savedLang);
 <section id="support" class="support shell">
   <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Keep it moving.</b></h2></div>
   <div><p><span data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features.</span></p><div class="support-links"><a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a><a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a><a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a></div></div>
+
+<div class="addpex-promo">
+  <div class="addpex-media">
+    <div class="addpex-placeholder">
+      <span>ADDPEx MEDIA</span>
+      <small>IMAGE / GIF PLACEHOLDER</small>
+    </div>
+  </div>
+  <div class="addpex-copy">
+    <span class="eyebrow" data-i18n="eyAddpex">MORE FROM ADDCAM</span>
+    <h3 data-i18n="addpexTitle">MEET ADDPEx.</h3>
+    <p data-i18n="addpexText">Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.</p>
+    <a class="primary-btn" href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener" data-i18n="addpexButton">DOWNLOAD ADDPEx FREE ↗</a>
+  </div>
+</div>
 </section>
 </main>
 
@@ -250,12 +271,18 @@ applyLanguage(savedLang);
 <script>
 const root=document.documentElement;
 const selectors=[...document.querySelectorAll('[data-select]')];
-const data={
+const versionData={
+en:{
 v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIRECT TO FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam talks only to the FC.',text:'Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller. OSD position and layout are adjusted directly in the Betaflight OSD tab.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',label:'V2 SIGNAL PATH',note:'VTX stays directly connected to the flight controller. OSD layout is configured in Betaflight.'},
 v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'THROUGH ADDCAM',osd:'ADDCAM APP',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sits inside the OSD signal path.',text:'AddCam injects camera information directly into the MSP DisplayPort stream between the flight controller and digital video system. OSD position and layout are adjusted through the AddCam Web App.',dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX. OSD layout is configured in the AddCam Web App.'}
+},
+de:{
+v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIREKT AM FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'V2 ANLEITUNG ÖFFNEN ↗',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam kommuniziert nur mit dem FC.',text:'Kamerainformationen werden über Betaflight Custom Messages an den Flight Controller gesendet. Der VTX bleibt direkt mit dem FC verbunden. Position und Layout des OSD werden direkt im Betaflight-OSD-Tab eingestellt.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD-Tab',label:'V2 SIGNALPFAD',note:'Der VTX bleibt direkt mit dem Flight Controller verbunden. Das OSD-Layout wird in Betaflight eingestellt.'},
+v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'ÜBER ADDCAM',osd:'ADDCAM APP',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'V1 ANLEITUNG ÖFFNEN ↗',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sitzt direkt im OSD-Signalpfad.',text:'AddCam fügt Kamerainformationen direkt in den MSP-DisplayPort-Datenstrom zwischen Flight Controller und digitalem Videosystem ein. Position und Layout des OSD werden über die AddCam Web App eingestellt.',dBf:'2025 und älter',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNALPFAD',note:'AddCam wird in den DisplayPort-Pfad zwischen FC und VTX eingeschleift. Das OSD-Layout wird in der AddCam Web App eingestellt.'}
+}
 };
 function setVersion(v){
- root.dataset.version=v;const d=data[v];
+ root.dataset.version=v;const d=versionData[currentLang||'en'][v];
  selectors.forEach(c=>c.classList.toggle('active',c.dataset.select===v));
  const map={consoleVersion:'console',bfFact:'bf',uartFact:'uart',videoFact:'video',osdFact:'osd',fwName:'fw',detailBadge:'badge',detailSub:'sub',detailTitle:'title',detailText:'text',detailBf:'dBf',detailUart:'dUart',detailVideo:'dVideo',detailOsd:'dOsd',diagramLabel:'label',diagramNote:'note'};
  Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=d[key]});
@@ -285,15 +312,22 @@ let miniPower=true, miniRec=true, miniStart=Date.now()-6000;
 function miniFmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function renderMini(){
  const screen=document.querySelector('.feature-osd-screen');
+ const lines=[...screen.querySelectorAll('span')];
  const recBtn=document.getElementById('miniRecToggle');
  if(!miniPower){
    screen.classList.add('osd-powered-off');
-   document.getElementById('miniLine1').textContent='ADDCAM WAIT FC';
+   lines[0].textContent='ADDCAM WAIT FC';
+   lines[1].textContent='REC --:--';
+   lines[2].textContent='VIDEO ---';
+   lines[3].textContent='BAT --% SD --';
    recBtn.disabled=true;
  }else{
    screen.classList.remove('osd-powered-off');
    recBtn.disabled=false;
-   document.getElementById('miniLine1').textContent='DJI | '+(miniRec?'REC':'STOP')+' | '+(miniRec?miniFmt(Math.floor((Date.now()-miniStart)/1000)):'--:--');
+   lines[0].textContent='DJI | '+(miniRec?'REC':'STOP')+' | '+(miniRec?miniFmt(Math.floor((Date.now()-miniStart)/1000)):'--:--');
+   lines[1].textContent='4K 120 4:3';
+   lines[2].textContent='BAT 87% SD 31M';
+   lines[3].textContent='CAM DJI';
  }
 }
 document.getElementById('miniPowerToggle').addEventListener('click',()=>{miniPower=!miniPower;if(!miniPower)miniRec=false;renderMini()});
@@ -313,13 +347,13 @@ en:{
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM ADDCAM',addpexTitle:'MEET ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
 },
 de:{
-coffee:'KAFFEE AUSGEBEN',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
+coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'MEHR VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
 }};
 const featureTranslations={
 en:features,
@@ -345,6 +379,8 @@ function applyLanguage(lang){
    document.getElementById('featureText').textContent=f.text;
    document.getElementById('featureMeta').textContent=f.meta;
  }
+ const activeVersion=document.querySelector('[data-select].active')?.dataset.select || document.documentElement.dataset.version || 'v2';
+ setVersion(activeVersion);
  localStorage.setItem('addcamLang',lang);
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
