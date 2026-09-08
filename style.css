@@ -1,1 +1,170 @@
 *{box-sizing:border-box}:root{--bg:#07080a;--panel:#0d0f12;--panel2:#111318;--line:#252932;--text:#f5f5f2;--muted:#8d929d;--accent:#ff6900;--accent-rgb:255,105,0;--accent2:#ff9a4e}html[data-version=v1]{--accent:#2587ff;--accent-rgb:37,135,255;--accent2:#69adff}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;letter-spacing:-.025em;overflow-x:hidden}.shell{width:min(1160px,calc(100% - 42px));margin:auto}.ambient{position:fixed;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.12;z-index:0;transition:background .35s ease}.ambient-a{width:520px;height:520px;top:-250px;right:5%;background:var(--accent)}.ambient-b{width:420px;height:420px;top:480px;left:-300px;background:var(--accent)}header,main,footer{position:relative;z-index:1}header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.brand-icon{width:35px;height:27px}.brand-word{width:120px;height:28px}.top-meta,.eyebrow,.switch-label,small{font-size:10px;letter-spacing:.17em;font-weight:800;color:var(--muted)}.top-meta{display:flex;align-items:center;gap:9px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px rgba(var(--accent-rgb),.7);transition:.3s}.hero{min-height:680px;padding:88px 0 100px;display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:center}.eyebrow{color:var(--accent);display:flex;align-items:center;gap:9px;transition:.3s}.eyebrow span{width:22px;height:1px;background:var(--accent)}.hero h1{font-size:clamp(64px,7vw,98px);line-height:.82;letter-spacing:-.075em;margin:24px 0 30px;font-weight:850}.hero h1 b,.section-head h2 b,.flow-title h2 b{color:var(--accent);font-weight:850;transition:color .3s}.hero-copy>p{max-width:430px;color:var(--muted);font-size:15px;line-height:1.65}.micro-row{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}.micro-row span{border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:9px;letter-spacing:.11em;color:#a9adb6}.console{position:relative;background:linear-gradient(145deg,rgba(var(--accent-rgb),.055),transparent 35%),var(--panel);border:1px solid #2b2f38;border-radius:20px;padding:28px;box-shadow:0 35px 100px #000,0 0 80px rgba(var(--accent-rgb),.05);transition:.35s}.console:before{content:"";position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(130deg,rgba(var(--accent-rgb),.35),transparent 25%,transparent 75%,rgba(var(--accent-rgb),.12));z-index:-1}.console-top,.firmware-line,.under-install{display:flex;justify-content:space-between;align-items:center}.console-top strong,.firmware-line strong{display:block;margin-top:7px;font-size:18px}.live{font-size:9px;letter-spacing:.1em;color:#8d929d;display:flex;align-items:center;gap:7px}.live span{width:6px;height:6px;border-radius:50%;background:var(--accent)}.switch-label{margin:29px 0 10px}.version-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.version-card{position:relative;background:#090b0e;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:19px;text-align:left;cursor:pointer;transition:.25s}.version-card:hover{transform:translateY(-2px);border-color:#464b56}.version-card.active{border-color:var(--accent);background:rgba(var(--accent-rgb),.08);box-shadow:inset 0 0 0 1px var(--accent),0 0 30px rgba(var(--accent-rgb),.08)}.version-card strong{display:block;font-size:17px;margin:17px 0 5px}.version-card small{color:#8e939e}.version-number{position:absolute;right:15px;top:14px;color:var(--accent);font-size:9px;font-weight:800}.quickfacts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;margin:15px 0 20px;overflow:hidden}.quickfacts div{padding:14px;border-right:1px solid var(--line)}.quickfacts div:last-child{border:0}.quickfacts strong{display:block;font-size:11px;margin-top:7px}.firmware-line{padding:4px 0 16px}.pending{font-size:9px;letter-spacing:.11em;border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:#9297a1}.install-button{width:100%;height:60px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:900;letter-spacing:.12em;padding:0 20px;display:flex;justify-content:space-between;align-items:center;transition:.3s}.install-button b{font-size:19px}.install-button:disabled{opacity:.42;cursor:not-allowed}.hidden{display:none!important}.browser-warning{font-size:12px;color:var(--accent2);padding:10px 0}.under-install{margin-top:12px;font-size:9px;letter-spacing:.08em;color:#737985}.under-install a{color:var(--accent);text-decoration:none;font-weight:800;transition:.3s}.difference,.flow,.docs{border-top:1px solid var(--line);padding:100px 0}.section-head{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:end;margin-bottom:42px}.section-head h2,.flow-title h2{font-size:clamp(42px,5vw,65px);line-height:.95;letter-spacing:-.06em;margin:15px 0 0}.section-head>p,.flow-title>p{color:var(--muted);line-height:1.65;font-size:14px;margin:0}.architecture{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.arch-card,.signal-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}.arch-top{display:flex;justify-content:space-between}.arch-top span{font-size:11px;color:var(--accent);font-weight:850;letter-spacing:.12em}.arch-card h3{font-size:28px;margin:40px 0 12px}.arch-card>p{color:var(--muted);font-size:14px;line-height:1.65;max-width:620px}.spec-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--line)}.spec-grid div{padding:18px 0;border-bottom:1px solid var(--line)}.spec-grid div:nth-child(odd){border-right:1px solid var(--line)}.spec-grid div:nth-child(even){padding-left:20px}.spec-grid strong{display:block;margin-top:7px;font-size:13px}.signal-card{display:flex;flex-direction:column;justify-content:center}.signal-card>small{color:var(--accent)}.diagram{display:flex;align-items:center;justify-content:space-between;margin:45px 0 35px}.node{min-width:76px;padding:15px 8px;border:1px solid var(--line);border-radius:9px;text-align:center;font-size:10px;font-weight:850}.accent-node{border-color:var(--accent);box-shadow:0 0 24px rgba(var(--accent-rgb),.12)}.diagram i{height:1px;flex:1;background:linear-gradient(90deg,var(--accent),#3b404a);position:relative;font-size:7px;font-style:normal;color:#7f8590;text-align:center;line-height:25px}.signal-card p{font-size:12px;color:var(--muted);line-height:1.55}.decision{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:17px 20px;display:flex;align-items:center;gap:25px}.decision span{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.14em}.decision p{font-size:12px;color:#9ca1ab;margin:0}.flow-title{display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:end}.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:55px}.step{position:relative;padding-right:35px}.step span{font-size:11px;font-weight:900;color:var(--accent)}.step i{display:block;height:1px;background:var(--line);margin:18px 0 38px;position:relative}.step i:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent);top:-3px;left:0;box-shadow:0 0 15px rgba(var(--accent-rgb),.7)}.step h3{font-size:19px;letter-spacing:.04em}.step p{color:var(--muted);font-size:13px;line-height:1.55;max-width:260px}.docs-head{margin-bottom:45px}.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.doc-card{display:grid;grid-template-columns:190px 1fr;min-height:270px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.doc-art{position:relative;padding:22px;background:radial-gradient(circle at 50% 40%,rgba(var(--card-rgb),.22),transparent 60%),#090b0e;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}.doc-v2{--card:#ff6900;--card-rgb:255,105,0}.doc-v1{--card:#2587ff;--card-rgb:37,135,255}.doc-art span{font-size:10px;color:var(--card);font-weight:900}.doc-art img{width:54px;align-self:center;filter:drop-shadow(0 0 25px rgba(var(--card-rgb),.25))}.doc-art b{font-size:25px;line-height:.9;letter-spacing:-.04em;color:var(--card)}.doc-copy{padding:28px;display:flex;flex-direction:column}.doc-copy h3{font-size:27px;margin:12px 0}.doc-copy p{color:var(--muted);font-size:13px;line-height:1.55}.doc-actions{display:flex;gap:9px;margin-top:auto}.doc-actions a{border:1px solid var(--line);border-radius:8px;padding:11px 13px;text-decoration:none;color:#d8d9dc;font-size:9px;font-weight:850;letter-spacing:.09em}.doc-actions a:first-child{border-color:var(--card);color:var(--card)}footer{height:100px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#737985;font-size:10px;letter-spacing:.07em}footer div{display:flex;align-items:center;gap:10px}footer img{width:25px}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:45px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.micro-row{justify-content:center}.architecture,.section-head,.flow-title{grid-template-columns:1fr;gap:25px}.doc-grid{grid-template-columns:1fr}}@media(max-width:600px){.shell{width:calc(100% - 24px)}header{height:70px}.top-meta{display:none}.hero{padding:65px 0}.hero h1{font-size:64px}.console{padding:18px}.version-switch{grid-template-columns:1fr}.quickfacts{grid-template-columns:1fr 1fr}.quickfacts div:nth-child(2){border-right:0}.quickfacts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.difference,.flow,.docs{padding:72px 0}.architecture{grid-template-columns:1fr}.diagram{gap:5px}.node{min-width:62px}.decision{align-items:flex-start;flex-direction:column;gap:8px}.timeline{grid-template-columns:1fr;gap:38px}.doc-card{grid-template-columns:125px 1fr}.doc-art b{font-size:18px}.doc-copy{padding:20px}.doc-actions{flex-direction:column}footer{height:auto;padding:25px 0;gap:15px;align-items:flex-start;flex-direction:column}}
+
+/* =========================================================
+   V3.1 — Animated AddCam ambient motion
+   The glow follows the currently selected V1/V2 accent color.
+   ========================================================= */
+
+.ambient{display:none!important}
+
+.motion-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.motion-orb{
+  position:absolute;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 35%,
+      rgba(var(--accent-rgb),.34) 0%,
+      rgba(var(--accent-rgb),.19) 26%,
+      rgba(var(--accent-rgb),.08) 48%,
+      rgba(var(--accent-rgb),0) 72%);
+  filter:blur(48px);
+  opacity:.62;
+  will-change:transform,opacity;
+  transition:
+    background 420ms ease,
+    opacity 420ms ease;
+}
+
+.orb-a{
+  width:720px;
+  height:720px;
+  right:-235px;
+  top:-245px;
+  animation:addcamFloatA 14s ease-in-out infinite alternate;
+}
+
+.orb-b{
+  width:540px;
+  height:540px;
+  left:-270px;
+  top:420px;
+  opacity:.32;
+  animation:addcamFloatB 18s ease-in-out infinite alternate;
+}
+
+.orb-c{
+  width:430px;
+  height:430px;
+  right:17%;
+  top:58%;
+  opacity:.18;
+  filter:blur(72px);
+  animation:addcamFloatC 22s ease-in-out infinite alternate;
+}
+
+.motion-grid{
+  position:absolute;
+  inset:-10%;
+  opacity:.11;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb),.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb),.16) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at 72% 10%, #000 0, transparent 58%);
+  -webkit-mask-image:radial-gradient(circle at 72% 10%, #000 0, transparent 58%);
+  transform:perspective(1000px) rotateX(68deg) translateY(-20%);
+  transform-origin:top center;
+  transition:background-image 420ms ease;
+  animation:addcamGridDrift 26s linear infinite;
+}
+
+@keyframes addcamFloatA{
+  0%{
+    transform:translate3d(0,0,0) scale(1);
+    opacity:.48;
+  }
+  35%{
+    transform:translate3d(-85px,60px,0) scale(1.08);
+    opacity:.68;
+  }
+  70%{
+    transform:translate3d(-25px,145px,0) scale(.94);
+    opacity:.54;
+  }
+  100%{
+    transform:translate3d(-130px,95px,0) scale(1.12);
+    opacity:.72;
+  }
+}
+
+@keyframes addcamFloatB{
+  0%{
+    transform:translate3d(0,0,0) scale(.92);
+  }
+  45%{
+    transform:translate3d(150px,-55px,0) scale(1.1);
+  }
+  100%{
+    transform:translate3d(55px,130px,0) scale(1);
+  }
+}
+
+@keyframes addcamFloatC{
+  0%{
+    transform:translate3d(0,0,0) scale(.9);
+  }
+  50%{
+    transform:translate3d(-110px,-70px,0) scale(1.15);
+  }
+  100%{
+    transform:translate3d(85px,-145px,0) scale(.96);
+  }
+}
+
+@keyframes addcamGridDrift{
+  from{
+    background-position:0 0,0 0;
+  }
+  to{
+    background-position:72px 72px,72px 72px;
+  }
+}
+
+/* Slightly more visible color wash behind the installer itself */
+.console{
+  overflow:hidden;
+}
+.console:after{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  right:-170px;
+  top:-230px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,
+    rgba(var(--accent-rgb),.15) 0%,
+    rgba(var(--accent-rgb),.055) 40%,
+    rgba(var(--accent-rgb),0) 72%);
+  filter:blur(26px);
+  animation:consoleGlow 8s ease-in-out infinite alternate;
+  transition:background 420ms ease;
+}
+
+.console > *{
+  position:relative;
+  z-index:1;
+}
+
+@keyframes consoleGlow{
+  0%{transform:translate3d(0,0,0) scale(.95)}
+  100%{transform:translate3d(-45px,55px,0) scale(1.16)}
+}
+
+/* Respect OS accessibility settings */
+@media (prefers-reduced-motion: reduce){
+  .motion-orb,
+  .motion-grid,
+  .console:after{
+    animation:none!important;
+  }
+}

@@ -12,3 +12,14 @@ Dark AddCam firmware portal with dynamic version theming.
 Expected firmware files:
 - firmware/AddCam-V1-merged.bin
 - firmware/AddCam-V2.0-merged.bin
+
+
+## V3.1 Motion update
+
+- Added slow animated ambient glow behind the page.
+- Glow color follows the selected AddCam generation:
+  - V2 = orange
+  - V1 = blue
+- Added subtle drifting technical grid.
+- Added a soft moving glow inside the flasher panel.
+- Motion is CSS-only and pauses automatically when the operating system requests reduced motion.
