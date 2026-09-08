@@ -17,6 +17,23 @@
   <div class="motion-grid"></div>
 </div>
 
+<div class="welcome-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <button class="welcome-close" id="welcomeClose" aria-label="Close">×</button>
+    <div class="welcome-brand"><img src="assets/addcam-logo.svg" alt=""><img src="assets/addcam-wordmark.svg" alt="AddCam"></div>
+    <div class="eyebrow"><span></span> WELCOME TO ADDCAM</div>
+    <h2 id="welcomeTitle">Thanks for supporting<br><b>AddCam.</b></h2>
+    <p>AddCam is open source and community driven. Your support helps us add new cameras, improve the firmware and build future features.</p>
+    <div class="welcome-links">
+      <a href="https://discord.gg/tZmaCzjHm" target="_blank" rel="noopener"><b>DISCORD</b><span>Help, troubleshooting & community</span><i>↗</i></a>
+      <a href="https://www.instagram.com/addpex.fpv/" target="_blank" rel="noopener"><b>INSTAGRAM</b><span>@addpex.fpv</span><i>↗</i></a>
+      <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener"><b>BUY ME A COFFEE</b><span>Support AddCam development</span><i>↗</i></a>
+    </div>
+    <label class="welcome-pref"><input type="checkbox" id="welcomeDontShow"> Don't show this again</label>
+    <button class="welcome-enter" id="welcomeEnter">ENTER ADDCAM</button>
+  </div>
+</div>
+
 <header class="site-nav shell">
   <a class="brand" href="#top">
     <img class="brand-icon" src="assets/addcam-logo.svg" alt="">
@@ -30,7 +47,7 @@
     <a href="#app">APP</a>
   </nav>
   <div class="nav-actions">
-    <a class="nav-pill" href="#support">BUY ME A COFFEE</a>
+    <a class="nav-pill" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
     <a class="nav-pill" href="https://github.com/Addpex" target="_blank" rel="noopener">SOURCE</a>
   </div>
 </header>
@@ -203,22 +220,25 @@
 <section id="app" class="section shell">
   <div class="section-head">
     <div><div class="eyebrow"><span></span> ADDCAM WEB APP</div><h2>Configure AddCam.<br><b>Everything in one place.</b></h2></div>
-    <p>Open AddCam WiFi Config Mode from USER3 and manage pairing, recording behavior and supported camera settings directly in your browser.</p>
+    <p>Open AddCam WiFi Config Mode with USER3 and manage pairing, recording behavior and supported camera settings directly in your browser.</p>
   </div>
-  <div class="app-product">
-    <div class="app-gif-wrap">
-      <div class="app-gif-label"><span>LIVE APP PREVIEW</span><span>CONNECTING → READY</span></div>
-      <img src="assets/addcam-app-connect.gif" alt="AddCam Web App connecting to a camera">
+
+  <div class="app-real-layout">
+    <div class="app-real-preview">
+      <div class="preview-bar"><span>REAL ADDCAM INTERFACE</span><span>MOBILE / DESKTOP BROWSER</span></div>
+      <img src="assets/addcam-app-real.jpg" alt="Real AddCam Web Interface screenshots">
+      <p>Actual AddCam interface screenshots — no simulated UI.</p>
     </div>
+
     <div class="app-features">
       <div class="eyebrow"><span></span> WEB INTERFACE FEATURES</div>
       <h3>Setup without reflashing.</h3>
       <div class="feature-list">
-        <article><span>01</span><div><b>PAIR & RECONNECT</b><p>Scan for nearby supported cameras, pair a new camera and reconnect to the saved camera.</p></div></article>
+        <article><span>01</span><div><b>PAIR & RECONNECT</b><p>Scan for supported nearby cameras, pair a new camera and reconnect to the saved one.</p></div></article>
         <article><span>02</span><div><b>RECORDING CONTROL</b><p>REC / STOP control, AUX / USER1 trigger selection and supported automatic recording behavior.</p></div></article>
-        <article><span>03</span><div><b>CAMERA SETTINGS</b><p>Configure available video settings such as resolution, FPS, aspect ratio, stabilization, FOV and ISO where supported.</p></div></article>
-        <article><span>04</span><div><b>CAMERA STATUS</b><p>See connection state and camera information without opening the flight-controller configurator.</p></div></article>
-        <article><span>05</span><div><b>VERSION-SPECIFIC OSD</b><p>V1 OSD settings live in AddCam. V2 sends camera data to Betaflight Custom Messages and layout is configured in Betaflight.</p></div></article>
+        <article><span>03</span><div><b>CAMERA SETTINGS</b><p>Configure supported resolution, FPS, aspect ratio, stabilization, FOV, ISO and other camera-specific options.</p></div></article>
+        <article><span>04</span><div><b>CAMERA STATUS</b><p>See connection state and camera information directly in the AddCam interface.</p></div></article>
+        <article><span>05</span><div><b>VERSION-SPECIFIC OSD</b><p>V1 OSD settings live in AddCam. V2 sends data to Betaflight Custom Messages and layout is configured in Betaflight.</p></div></article>
       </div>
       <p class="app-disclaimer">Available settings depend on the connected camera model and AddCam firmware.</p>
     </div>
@@ -235,9 +255,16 @@
 
 <section id="support" class="support shell">
   <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2>Open source.<br><b>Keep it moving.</b></h2></div>
-  <div><p>If AddCam helps your builds, support future development, camera testing and new features.</p><a class="coffee" href="#">BUY ME A COFFEE ↗</a><small>Add your final Buy Me a Coffee URL before release.</small></div>
+  <div><p>If AddCam helps your builds, support future development, camera testing and new features.</p><a class="coffee" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE ↗</a><small>Thank you for supporting AddCam development.</small></div>
 </section>
 </main>
+
+
+<div class="social-dock" aria-label="AddCam links">
+  <a class="social-help" href="https://discord.gg/tZmaCzjHm" target="_blank" rel="noopener"><span>?</span><b>DISCORD</b><small>HELP</small></a>
+  <a href="https://www.instagram.com/addpex.fpv/" target="_blank" rel="noopener"><span>◎</span><b>INSTAGRAM</b><small>@addpex.fpv</small></a>
+  <a class="social-support" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener"><span>♥</span><b>SUPPORT</b><small>PAYPAL</small></a>
+</div>
 
 <footer class="shell"><div><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div><span>OPEN SOURCE · COMMUNITY DRIVEN</span></footer>
 
@@ -292,6 +319,24 @@ powerToggle.addEventListener('click',()=>{droneOn=!droneOn;if(!droneOn)recording
 recordToggle.addEventListener('click',()=>{if(!droneOn)return;recording=!recording;if(recording)recStarted=Date.now();renderOSD()});
 timerHandle=setInterval(renderOSD,500);
 renderOSD();
+
+const welcomeModal=document.getElementById('welcomeModal');
+const welcomeDontShow=document.getElementById('welcomeDontShow');
+function closeWelcome(){
+  if(welcomeDontShow.checked) localStorage.setItem('addcamWelcomeHidden','1');
+  welcomeModal.classList.add('welcome-hidden');
+  document.body.classList.remove('modal-open');
+}
+if(localStorage.getItem('addcamWelcomeHidden')==='1'){
+  welcomeModal.classList.add('welcome-hidden');
+}else{
+  document.body.classList.add('modal-open');
+}
+document.getElementById('welcomeClose').addEventListener('click',closeWelcome);
+document.getElementById('welcomeEnter').addEventListener('click',closeWelcome);
+welcomeModal.addEventListener('click',e=>{ if(e.target===welcomeModal) closeWelcome(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !welcomeModal.classList.contains('welcome-hidden')) closeWelcome(); });
+
 
 let lastScrollY=window.scrollY;
 const smartNav=document.querySelector('.site-nav');
