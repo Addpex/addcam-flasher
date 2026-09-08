@@ -1,7 +1,7 @@
-# AddCam Web Flasher V6.1
+# AddCam Web Flasher V6.3
 
 Change:
-- Bottom footer bar made significantly shorter.
-- Removed the large empty space below “OPEN SOURCE · COMMUNITY DRIVEN”.
-- Desktop footer now uses only 18 px vertical padding.
-- Help menu remains clear of the footer content.
+- Support headline is now fully uppercase in both languages.
+- DE: OPEN SOURCE. GEMEINSAM WEITERENTWICKELT.
+- EN: OPEN SOURCE. BUILT TOGETHER.
+- All previous V6.2 fixes retained.
