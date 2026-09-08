@@ -1,25 +1,27 @@
-# AddCam Web Flasher V3
+# AddCam Web Flasher V4
 
-Dark AddCam firmware portal with dynamic version theming.
+Major product-page update.
 
-- V2 selection switches the entire UI to orange.
-- V1 selection switches the entire UI to blue.
-- Version-specific technical information changes with the selection.
-- Includes the actual V1 and V2 installation-guide PDFs.
-- Includes View Guide and direct PDF download links.
-- Firmware installation remains deliberately disabled until final verified binaries are added.
+Included:
+- Slate-inspired product header / hero with AddCam imagery
+- Buy Me a Coffee CTA placeholder
+- StickCam hero feature: one AUX action controls two cameras
+- V1 / V2 dynamic accent switching (V2 orange, V1 blue)
+- Browser flasher UI
+- Detailed V1 / V2 OSD architecture explanation
+- Interactive AddCam V2 OSD simulator
+  - Drone ON/OFF
+  - Camera REC/STOP
+  - Live recording timer
+  - Four-row AddCam Custom Message layout
+- Camera compatibility list
+- Interactive AddCam Web App preview
+- V1 and V2 PDF documentation
 
-Expected firmware files:
-- firmware/AddCam-V1-merged.bin
-- firmware/AddCam-V2.0-merged.bin
+Firmware installation remains disabled until the verified merged ESP32-C3 binaries are added.
 
-
-## V3.1 Motion update
-
-- Added slow animated ambient glow behind the page.
-- Glow color follows the selected AddCam generation:
-  - V2 = orange
-  - V1 = blue
-- Added subtle drifting technical grid.
-- Added a soft moving glow inside the flasher panel.
-- Motion is CSS-only and pauses automatically when the operating system requests reduced motion.
+Before public release:
+1. Add final V1/V2 firmware binaries.
+2. Verify flash manifests/offsets on hardware.
+3. Replace the Buy Me a Coffee placeholder URL.
+4. Replace/confirm the GitHub SOURCE URL if needed.
