@@ -1,8 +1,7 @@
-# AddCam Web Flasher V6.0
+# AddCam Web Flasher V6.1
 
 Change:
-- Feature selector made shorter overall.
-- Desktop width reduced to max. 980 px.
-- All 9 feature tabs now have exactly the same width.
-- Text remains centered inside every pill.
-- On smaller screens the selector becomes horizontally scrollable with equal-width tabs.
+- Bottom footer bar made significantly shorter.
+- Removed the large empty space below “OPEN SOURCE · COMMUNITY DRIVEN”.
+- Desktop footer now uses only 18 px vertical padding.
+- Help menu remains clear of the footer content.

@@ -587,3 +587,38 @@ footer{
     min-width:108px;
   }
 }
+
+
+/* V6.1 — compact bottom footer bar */
+footer{
+  min-height:0 !important;
+  padding-top:18px !important;
+  padding-bottom:18px !important;
+  margin-bottom:0 !important;
+  align-items:center;
+}
+
+body{
+  padding-bottom:0 !important;
+}
+
+footer p,
+footer span,
+footer small{
+  margin-top:0;
+  margin-bottom:0;
+}
+
+.help-menu{
+  bottom:14px;
+}
+
+@media(max-width:600px){
+  footer{
+    padding-top:16px !important;
+    padding-bottom:76px !important;
+  }
+  .help-menu{
+    bottom:12px;
+  }
+}
