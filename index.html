@@ -7,7 +7,51 @@
 <title>AddCam — Camera Control System</title>
 <meta name="description" content="AddCam camera control system, browser firmware flasher, compatibility, features and setup guides.">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
+const translations={
+en:{
+coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
+flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
+compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.'
+},
+de:{
+coffee:'KAFFEE AUSGEBEN',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
+flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
+compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.'
+}};
+const featureTranslations={
+en:features,
+de:{
+stickcam:{title:'Ein Schalter. Zwei Kameras.',text:'StickCam lässt einen einzigen Piloteneingang zwei gekoppelte Kameras gleichzeitig steuern. Beide Kameras vor dem Run starten, nach der Landung gemeinsam stoppen und Dual-Cam-Aufnahmen synchron halten — ohne einen weiteren Schalter am Sender.',meta:'GIF-PLATZHALTER · SPÄTER ERSETZEN',media:'placeholder'},
+arm:{title:'Quad armen. Kamera läuft.',text:'Record by Arm macht die Aufnahme zum Teil deines normalen Flugablaufs. Du armst den Copter und AddCam startet die Kamera automatisch; beim Disarmen kann die Aufnahme wieder beendet werden.',meta:'RECORD BY ARM',media:'placeholder'},
+presets:{title:'GoPro-Presets über den Sender wechseln.',text:'Speichere unterstützte GoPro-Preset-Konfigurationen und wechsle Aufnahmemodi über AddCam. So kannst du unterschiedliche Auflösungs-, FPS- oder Capture-Setups nutzen, ohne die Kamera zwischen Flügen anzufassen.',meta:'GOPRO PRESETS',media:'placeholder'},
+date:{title:'Deine GoPro behält Datum und Uhrzeit.',text:'Unterstützte GoPros können Datum und Uhrzeit nach Stromwechseln verlieren. AddCam kann die Kamerauhr nach dem Reconnect erneut synchronisieren, damit Dateien korrekt sortiert und mit passenden Zeitstempeln gespeichert werden.',meta:'GOPRO DATUM / UHRZEIT',media:'placeholder'},
+pairing:{title:'In Sekunden gepairt. Genauso schnell gewechselt.',text:'Eine unterstützte Kamera einmal koppeln und AddCam speichert sie für den automatischen Reconnect bei zukünftigen Starts. Der Wechsel auf eine andere unterstützte Kamera ist genauso schnell gedacht — ohne den Flight Controller neu einzurichten.',meta:'SCHNELLES PAIRING & KAMERAWECHSEL',media:'placeholder'},
+osd:{title:'Die Kamera meldet sich in deiner Brille.',text:'Sieh während des Flugs den tatsächlichen Kamerastatus statt zu raten. AddCam kann Aufnahmezustand und Timer, Videoformat, Kameraakku und verbleibende SD-Aufnahmezeit über den OSD-Pfad deiner AddCam-Version anzeigen.',meta:'INTERAKTIVES OSD',media:'osd'},
+app:{title:'AddCam direkt im Browser konfigurieren.',text:'Öffne den AddCam WiFi Config Mode, um Kameras zu pairen, das Aufnahmeverhalten festzulegen und unterstützte Kameraeinstellungen anzupassen. Für normale Konfigurationsänderungen brauchst du weder Arduino IDE noch einen Firmware-Neubuild.',meta:'GIF-PLATZHALTER · SPÄTER APP-GIF EINSETZEN',media:'placeholder'}
+}};
+let currentLang='en';
+function applyLanguage(lang){
+ currentLang=lang;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});
+ document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+ const active=document.querySelector('.feature-tab.active');
+ if(active){
+   const f=featureTranslations[lang][active.dataset.feature];
+   document.getElementById('featureTitle').textContent=f.title;
+   document.getElementById('featureText').textContent=f.text;
+   document.getElementById('featureMeta').textContent=f.meta;
+ }
+ localStorage.setItem('addcamLang',lang);
+}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
+const savedLang=localStorage.getItem('addcamLang')||'en';
+applyLanguage(savedLang);
+
+</script>
 </head>
 <body>
 
@@ -44,7 +88,11 @@
     <a href="#docs">GUIDES</a>
   </nav>
   <div class="nav-actions">
-    <a class="nav-pill" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
+    <div class="lang-switch" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+    </div>
+    <a class="nav-pill" data-i18n="coffee" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
     <a class="nav-pill" href="https://github.com/Addpex" target="_blank" rel="noopener">SOURCE</a>
   </div>
 </header>
@@ -56,25 +104,25 @@
   <div class="hero-content shell">
     <div>
       <div class="eyebrow"><span></span> ADDCAM · CAMERA CONTROL SYSTEM</div>
-      <h1>CONTROL THE CAMERA.<br><b>FROM THE QUAD.</b></h1>
-      <p class="hero-lead">Camera control, telemetry and OSD for FPV — directly through Betaflight.</p>
+      <h1><span data-i18n="heroTitle1">CONTROL THE CAMERA.</span><br><b data-i18n="heroTitle2">FROM THE QUAD.</b></h1>
+      <p class="hero-lead"><span data-i18n="heroLead">Camera control, telemetry and OSD for FPV — directly through Betaflight.</span></p>
       <div class="hero-status"><i></i> OPEN SOURCE · COMMUNITY DRIVEN</div>
-      <div class="hero-buttons"><a class="primary" href="#flasher">FLASH ADDCAM</a><a class="secondary" href="#features">SEE FEATURES</a></div>
+      <div class="hero-buttons"><a class="primary" href="#flasher"><span data-i18n="flashAddCam">FLASH ADDCAM</span></a><a class="secondary" href="#features"><span data-i18n="seeFeatures">SEE FEATURES</span></a></div>
     </div>
   </div>
 </section>
 
 <section id="flasher" class="section shell flasher-section">
   <div class="section-head">
-    <div><div class="eyebrow"><span></span> OFFICIAL FIRMWARE TOOL</div><h2>CONNECT.<br><b>FLASH. FLY.</b></h2></div>
-    <p>Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.</p>
+    <div><div class="eyebrow"><span></span> OFFICIAL FIRMWARE TOOL</div><h2><span data-i18n="flasherTitle1">CONNECT.</span><br><b data-i18n="flasherTitle2">FLASH. FLY.</b></h2></div>
+    <p><span data-i18n="flasherIntro">Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.</span></p>
   </div>
   <div class="console">
     <div class="console-top">
       <div><small>ADDCAM INSTALLER</small><strong id="consoleVersion">V2 · NATIVE OSD</strong></div>
       <div class="live"><i></i> READY FOR FIRMWARE</div>
     </div>
-    <div class="switch-label">SELECT YOUR ADDCAM</div>
+    <div class="switch-label"><span data-i18n="selectAddCam">SELECT YOUR ADDCAM</span></div>
     <div class="version-switch">
       <button class="version-card" data-select="v1"><span>01</span><strong>AddCam V1</strong><small>DISPLAYPORT</small></button>
       <button class="version-card active" data-select="v2"><span>02</span><strong>AddCam V2</strong><small>NATIVE OSD</small></button>
@@ -94,7 +142,7 @@
 
 <section id="difference" class="section shell">
   <div class="section-head compact">
-    <div><div class="eyebrow"><span></span> V1 OR V2?</div><h2>Same AddCam.<br><b>Different OSD path.</b></h2></div>
+    <div><div class="eyebrow"><span></span> V1 OR V2?</div><h2><span data-i18n="compareTitle1">Same AddCam.</span><br><b data-i18n="compareTitle2">Different OSD path.</b></h2></div>
     <div class="compare-switch">
       <button class="compare-btn" data-select="v1">V1 · DISPLAYPORT</button>
       <button class="compare-btn active" data-select="v2">V2 · NATIVE OSD</button>
@@ -125,7 +173,7 @@
 <section id="features" class="feature-gallery">
   <div class="shell">
     <div class="feature-kicker">ADDCAM FEATURES</div>
-    <h2 class="feature-gallery-title">Built for the moment<br>before you arm.</h2>
+    <h2 class="feature-gallery-title"><span data-i18n="featuresTitle1">Built for the moment</span><br><span data-i18n="featuresTitle2">before you arm.</span></h2>
 
     <div class="feature-media">
       <img id="featureImage" src="assets/media-placeholder.svg" alt="Feature media placeholder">
@@ -136,7 +184,10 @@
           <span>BAT 87% SD 31M</span>
           <span>CAM DJI</span>
         </div>
-        <button id="miniRecToggle">REC / STOP</button>
+        <div class="mini-controls">
+          <button id="miniPowerToggle">DRONE ON / OFF</button>
+          <button id="miniRecToggle">REC / STOP</button>
+        </div>
       </div>
     </div>
 
@@ -159,8 +210,8 @@
 
 <section id="cameras" class="section shell cameras-compact">
   <div class="section-head">
-    <div><div class="eyebrow"><span></span> CAMERA COMPATIBILITY</div><h2>Bench tested.<br><b>Clearly marked.</b></h2></div>
-    <p>Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.</p>
+    <div><div class="eyebrow"><span></span> CAMERA COMPATIBILITY</div><h2><span data-i18n="cameraTitle1">Bench tested.</span><br><b data-i18n="cameraTitle2">Clearly marked.</b></h2></div>
+    <p><span data-i18n="cameraIntro">Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.</span></p>
   </div>
   <div class="camera-table">
     <div class="table-head"><span>CAMERA</span><span>STATUS</span><span>FAMILY</span></div>
@@ -175,7 +226,7 @@
 </section>
 
 <section id="docs" class="section shell docs">
-  <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2>Build it right.<br><b>Wire it once.</b></h2></div><p>Complete installation guides for both AddCam generations.</p></div>
+  <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2><span data-i18n="docsTitle1">Build it right.</span><br><b data-i18n="docsTitle2">Wire it once.</b></h2></div><p><span data-i18n="docsIntro">Complete installation guides for both AddCam generations.</span></p></div>
   <div class="doc-grid">
     <article class="doc-card doc-v2"><div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · Custom Message OSD</p><div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
     <article class="doc-card doc-v1"><div class="doc-art"><span>01</span><img src="assets/addcam-logo.svg" alt=""><b>DISPLAY<br>PORT</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V1</h3><p>Betaflight 2025 and older · 2 UARTs · DisplayPort injection</p><div class="doc-actions"><a href="docs/AddCam-V1-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V1-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
@@ -183,8 +234,8 @@
 </section>
 
 <section id="support" class="support shell">
-  <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2>Open source.<br><b>Keep it moving.</b></h2></div>
-  <div><p>Help us test more cameras, improve the firmware and build new features.</p><div class="support-links"><a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a><a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a><a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a></div></div>
+  <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Keep it moving.</b></h2></div>
+  <div><p><span data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features.</span></p><div class="support-links"><a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a><a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a><a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a></div></div>
 </section>
 </main>
 
@@ -200,8 +251,8 @@
 const root=document.documentElement;
 const selectors=[...document.querySelectorAll('[data-select]')];
 const data={
-v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIRECT TO FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam talks only to the FC.',text:'Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',label:'V2 SIGNAL PATH',note:'VTX stays directly connected to the flight controller.'},
-v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'THROUGH ADDCAM',osd:'ADDCAM',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sits inside the OSD signal path.',text:'AddCam injects camera information directly into the MSP DisplayPort stream between the flight controller and digital video system.',dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX.'}
+v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIRECT TO FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam talks only to the FC.',text:'Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller. OSD position and layout are adjusted directly in the Betaflight OSD tab.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',label:'V2 SIGNAL PATH',note:'VTX stays directly connected to the flight controller. OSD layout is configured in Betaflight.'},
+v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'THROUGH ADDCAM',osd:'ADDCAM APP',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sits inside the OSD signal path.',text:'AddCam injects camera information directly into the MSP DisplayPort stream between the flight controller and digital video system. OSD position and layout are adjusted through the AddCam Web App.',dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX. OSD layout is configured in the AddCam Web App.'}
 };
 function setVersion(v){
  root.dataset.version=v;const d=data[v];
@@ -215,13 +266,13 @@ function setVersion(v){
 selectors.forEach(c=>c.addEventListener('click',()=>setVersion(c.dataset.select)));
 
 const features={
-stickcam:{title:'One switch. Two cameras.',text:'StickCam starts and stops two paired cameras together from one AUX input — ideal for dual-camera FPV builds.',meta:'GIF PLACEHOLDER · REPLACE LATER',media:'placeholder'},
-arm:{title:'Arm the quad. The camera rolls.',text:'AddCam can start recording automatically when the quad arms and stop when it disarms — so recording becomes part of your flight workflow.',meta:'RECORD BY ARM',media:'placeholder'},
-presets:{title:'Switch GoPro presets from your radio.',text:'Store and select supported GoPro presets through AddCam so different shooting modes can become part of your FPV setup.',meta:'GOPRO PRESETS',media:'placeholder'},
-date:{title:'Your GoPro keeps the correct date.',text:'AddCam can synchronize supported GoPro date and time information after reconnecting, avoiding the classic reset-date problem.',meta:'GOPRO DATE / TIME SYNC',media:'placeholder'},
-pairing:{title:'Paired in seconds. Swapped just as fast.',text:'Pair a supported camera once, save it, reconnect automatically on future startups and switch cameras without rebuilding the setup.',meta:'FAST PAIRING & CAMERA SWITCH',media:'placeholder'},
-osd:{title:'The camera reports to your goggles.',text:'AddCam puts camera state, recording timer, video mode, battery and remaining SD time into your Betaflight OSD.',meta:'INTERACTIVE OSD',media:'osd'},
-app:{title:'Configure AddCam from your browser.',text:'Pair cameras, configure recording behavior and adjust supported camera settings through the AddCam Web Interface.',meta:'GIF PLACEHOLDER · REPLACE WITH APP GIF',media:'placeholder'}
+stickcam:{title:'One switch. Two cameras.',text:'StickCam lets one pilot input control two paired cameras at the same time. Start both before a run, stop both after landing and keep dual-camera footage aligned without adding another switch to your radio.',meta:'GIF PLACEHOLDER · REPLACE LATER',media:'placeholder'},
+arm:{title:'Arm the quad. The camera rolls.',text:'Record by Arm turns camera recording into part of the normal flight workflow. Arm the quad and AddCam starts the camera automatically; disarm and it can stop again, so there is one less thing to forget before takeoff.',meta:'RECORD BY ARM',media:'placeholder'},
+presets:{title:'Switch GoPro presets from your radio.',text:'Save supported GoPro preset configurations and switch shooting modes through AddCam. Move between different resolution, frame-rate or capture setups without touching the camera between flights.',meta:'GOPRO PRESETS',media:'placeholder'},
+date:{title:'Your GoPro keeps the correct date.',text:'Supported GoPros can lose date and time after power changes. AddCam can synchronize the camera clock again after reconnecting so files stay correctly ordered and timestamped.',meta:'GOPRO DATE / TIME SYNC',media:'placeholder'},
+pairing:{title:'Paired in seconds. Swapped just as fast.',text:'Pair a supported camera once and AddCam stores it for automatic reconnect on future startups. Changing to another supported camera is designed to be just as quick, with no rebuild of the flight-controller setup.',meta:'FAST PAIRING & CAMERA SWITCH',media:'placeholder'},
+osd:{title:'The camera reports to your goggles.',text:'See camera state while flying instead of guessing. AddCam can show recording state and timer, video format, camera battery and remaining SD recording time directly through the OSD path used by your AddCam generation.',meta:'INTERACTIVE OSD',media:'osd'},
+app:{title:'Configure AddCam from your browser.',text:'Open AddCam WiFi Config Mode to pair cameras, choose recording behavior and adjust supported camera settings. No Arduino IDE and no firmware rebuild are needed for everyday configuration changes.',meta:'GIF PLACEHOLDER · REPLACE WITH APP GIF',media:'placeholder'}
 };
 document.querySelectorAll('.feature-tab').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('.feature-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
@@ -230,12 +281,24 @@ document.querySelectorAll('.feature-tab').forEach(btn=>btn.addEventListener('cli
  document.getElementById('osdMini').classList.toggle('hidden',f.media!=='osd');
 }));
 
-let miniRec=true, miniStart=Date.now()-6000;
+let miniPower=true, miniRec=true, miniStart=Date.now()-6000;
 function miniFmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function renderMini(){
- document.getElementById('miniLine1').textContent='DJI | '+(miniRec?'REC':'STOP')+' | '+(miniRec?miniFmt(Math.floor((Date.now()-miniStart)/1000)):'--:--');
+ const screen=document.querySelector('.feature-osd-screen');
+ const recBtn=document.getElementById('miniRecToggle');
+ if(!miniPower){
+   screen.classList.add('osd-powered-off');
+   document.getElementById('miniLine1').textContent='ADDCAM WAIT FC';
+   recBtn.disabled=true;
+ }else{
+   screen.classList.remove('osd-powered-off');
+   recBtn.disabled=false;
+   document.getElementById('miniLine1').textContent='DJI | '+(miniRec?'REC':'STOP')+' | '+(miniRec?miniFmt(Math.floor((Date.now()-miniStart)/1000)):'--:--');
+ }
 }
-document.getElementById('miniRecToggle').addEventListener('click',()=>{miniRec=!miniRec;if(miniRec)miniStart=Date.now();renderMini()});setInterval(renderMini,500);renderMini();
+document.getElementById('miniPowerToggle').addEventListener('click',()=>{miniPower=!miniPower;if(!miniPower)miniRec=false;renderMini()});
+document.getElementById('miniRecToggle').addEventListener('click',()=>{if(!miniPower)return;miniRec=!miniRec;if(miniRec)miniStart=Date.now();renderMini()});
+setInterval(renderMini,500);renderMini();
 
 let lastScroll=window.scrollY;const nav=document.querySelector('.site-nav');
 window.addEventListener('scroll',()=>{const y=window.scrollY,d=y-lastScroll;if(y<40)nav.classList.remove('nav-hidden');else if(d>7)nav.classList.add('nav-hidden');else if(d<-3)nav.classList.remove('nav-hidden');lastScroll=y},{passive:true});
@@ -244,6 +307,50 @@ const wm=document.getElementById('welcomeModal'),pref=document.getElementById('w
 function closeWelcome(){if(pref.checked)localStorage.setItem('addcamWelcomeHidden','1');wm.classList.add('welcome-hidden');document.body.classList.remove('modal-open')}
 if(localStorage.getItem('addcamWelcomeHidden')==='1')wm.classList.add('welcome-hidden');else document.body.classList.add('modal-open');
 document.getElementById('welcomeClose').addEventListener('click',closeWelcome);document.getElementById('welcomeEnter').addEventListener('click',closeWelcome);wm.addEventListener('click',e=>{if(e.target===wm)closeWelcome()});
+
+const translations={
+en:{
+coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
+flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
+compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.'
+},
+de:{
+coffee:'KAFFEE AUSGEBEN',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
+flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
+compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.'
+}};
+const featureTranslations={
+en:features,
+de:{
+stickcam:{title:'Ein Schalter. Zwei Kameras.',text:'StickCam lässt einen einzigen Piloteneingang zwei gekoppelte Kameras gleichzeitig steuern. Beide Kameras vor dem Run starten, nach der Landung gemeinsam stoppen und Dual-Cam-Aufnahmen synchron halten — ohne einen weiteren Schalter am Sender.',meta:'GIF-PLATZHALTER · SPÄTER ERSETZEN',media:'placeholder'},
+arm:{title:'Quad armen. Kamera läuft.',text:'Record by Arm macht die Aufnahme zum Teil deines normalen Flugablaufs. Du armst den Copter und AddCam startet die Kamera automatisch; beim Disarmen kann die Aufnahme wieder beendet werden.',meta:'RECORD BY ARM',media:'placeholder'},
+presets:{title:'GoPro-Presets über den Sender wechseln.',text:'Speichere unterstützte GoPro-Preset-Konfigurationen und wechsle Aufnahmemodi über AddCam. So kannst du unterschiedliche Auflösungs-, FPS- oder Capture-Setups nutzen, ohne die Kamera zwischen Flügen anzufassen.',meta:'GOPRO PRESETS',media:'placeholder'},
+date:{title:'Deine GoPro behält Datum und Uhrzeit.',text:'Unterstützte GoPros können Datum und Uhrzeit nach Stromwechseln verlieren. AddCam kann die Kamerauhr nach dem Reconnect erneut synchronisieren, damit Dateien korrekt sortiert und mit passenden Zeitstempeln gespeichert werden.',meta:'GOPRO DATUM / UHRZEIT',media:'placeholder'},
+pairing:{title:'In Sekunden gepairt. Genauso schnell gewechselt.',text:'Eine unterstützte Kamera einmal koppeln und AddCam speichert sie für den automatischen Reconnect bei zukünftigen Starts. Der Wechsel auf eine andere unterstützte Kamera ist genauso schnell gedacht — ohne den Flight Controller neu einzurichten.',meta:'SCHNELLES PAIRING & KAMERAWECHSEL',media:'placeholder'},
+osd:{title:'Die Kamera meldet sich in deiner Brille.',text:'Sieh während des Flugs den tatsächlichen Kamerastatus statt zu raten. AddCam kann Aufnahmezustand und Timer, Videoformat, Kameraakku und verbleibende SD-Aufnahmezeit über den OSD-Pfad deiner AddCam-Version anzeigen.',meta:'INTERAKTIVES OSD',media:'osd'},
+app:{title:'AddCam direkt im Browser konfigurieren.',text:'Öffne den AddCam WiFi Config Mode, um Kameras zu pairen, das Aufnahmeverhalten festzulegen und unterstützte Kameraeinstellungen anzupassen. Für normale Konfigurationsänderungen brauchst du weder Arduino IDE noch einen Firmware-Neubuild.',meta:'GIF-PLATZHALTER · SPÄTER APP-GIF EINSETZEN',media:'placeholder'}
+}};
+let currentLang='en';
+function applyLanguage(lang){
+ currentLang=lang;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});
+ document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+ const active=document.querySelector('.feature-tab.active');
+ if(active){
+   const f=featureTranslations[lang][active.dataset.feature];
+   document.getElementById('featureTitle').textContent=f.title;
+   document.getElementById('featureText').textContent=f.text;
+   document.getElementById('featureMeta').textContent=f.meta;
+ }
+ localStorage.setItem('addcamLang',lang);
+}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
+const savedLang=localStorage.getItem('addcamLang')||'en';
+applyLanguage(savedLang);
+
 </script>
 </body>
 </html>
