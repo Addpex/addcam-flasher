@@ -1,1 +1,2 @@
-Final verified merged firmware binaries will be added later.
+Final verified AddCam firmware binaries are intentionally not included yet.
+Do not enable the install buttons until the binaries and flash layout are verified on hardware.

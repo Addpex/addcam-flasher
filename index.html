@@ -1,108 +1,192 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090b">
-<title>AddCam Firmware Flasher</title>
-<meta name="description" content="Official browser-based firmware installer for AddCam.">
+<meta name="theme-color" content="#07080a">
+<title>AddCam — Firmware Flasher</title>
+<meta name="description" content="Official AddCam browser firmware flasher and installation documentation.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="#"><img src="assets/addcam-logo.svg" alt=""><img class="wordmark" src="assets/addcam-wordmark.svg" alt="AddCam"></a>
-  <div class="header-tag">CAMERA CONTROL SYSTEM</div>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="shell">
+  <a class="brand" href="#" aria-label="AddCam home">
+    <img class="brand-icon" src="assets/addcam-logo.svg" alt="">
+    <img class="brand-word" src="assets/addcam-wordmark.svg" alt="AddCam">
+  </a>
+  <div class="top-meta"><span class="pulse"></span> CAMERA CONTROL SYSTEM</div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="kicker">OFFICIAL ADDCAM FLASHER</div>
-  <h1>Install AddCam.<br><span>Directly from your browser.</span></h1>
-  <p class="lead">Choose your AddCam hardware version and install the matching firmware on your ESP32-C3. No Arduino IDE and no manual flash settings required.</p>
+<section class="hero shell">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> OFFICIAL FIRMWARE TOOL</div>
+    <h1>FLASH.<br>CONNECT.<br><b>FLY.</b></h1>
+    <p>Install or update AddCam directly from your browser. Choose your hardware generation and the entire installer adapts to it.</p>
+    <div class="micro-row"><span>ESP32-C3</span><span>WEB SERIAL</span><span>NO ARDUINO IDE</span></div>
+  </div>
 
-  <div class="flasher">
-    <div class="flasher-head">
-      <div>
-        <div class="label">SELECT HARDWARE VERSION</div>
-        <h2 id="selectedTitle">AddCam V2</h2>
-      </div>
-      <span class="chip">ESP32-C3</span>
+  <div class="console">
+    <div class="console-top">
+      <div><small>ADDCAM INSTALLER</small><strong id="consoleVersion">V2 · NATIVE OSD</strong></div>
+      <div class="live"><span></span> READY FOR FIRMWARE</div>
     </div>
 
-    <div class="versions">
-      <button class="version active" data-version="v2">
-        <span class="version-top"><b>AddCam V2</b></span>
-        <span>Betaflight 2026 · Custom Message OSD</span>
+    <div class="switch-label">SELECT YOUR ADDCAM</div>
+    <div class="version-switch">
+      <button class="version-card" data-select="v1">
+        <span class="version-number">01</span>
+        <strong>AddCam V1</strong>
+        <small>DISPLAYPORT</small>
       </button>
-      <button class="version" data-version="v1">
-        <span class="version-top"><b>AddCam V1</b></span>
-        <span>Inline DJI O3 DisplayPort</span>
+      <button class="version-card active" data-select="v2">
+        <span class="version-number">02</span>
+        <strong>AddCam V2</strong>
+        <small>NATIVE OSD</small>
       </button>
     </div>
 
-    <div class="selection">
-      <div>
-        <span class="label">FIRMWARE</span>
-        <strong id="firmwareName">AddCam V2.0</strong>
-      </div>
-      <span id="firmwareStatus" class="status">FIRMWARE PENDING</span>
+    <div class="quickfacts">
+      <div><small>BETAF﻿LIGHT</small><strong id="bfFact">2026+</strong></div>
+      <div><small>UARTS</small><strong id="uartFact">1</strong></div>
+      <div><small>VIDEO</small><strong id="videoFact">HD + ANALOG</strong></div>
+      <div><small>OSD SETUP</small><strong id="osdFact">BETAFLIGHT</strong></div>
     </div>
 
-    <div id="installerV2" class="installer">
+    <div class="firmware-line">
+      <div><small>FIRMWARE</small><strong id="fwName">AddCam V2.0</strong></div>
+      <span class="pending">BINARY PENDING</span>
+    </div>
+
+    <div id="installV2" class="installer">
       <esp-web-install-button manifest="firmware/manifest-v2.json">
-        <button slot="activate" class="install" disabled>CONNECT &amp; INSTALL</button>
-        <div slot="unsupported" class="warning">Web Serial is not supported. Use Chrome or Edge on desktop.</div>
-        <div slot="not-allowed" class="warning">This installer requires HTTPS.</div>
+        <button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button>
+        <div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div>
+        <div class="browser-warning" slot="not-allowed">HTTPS is required for browser flashing.</div>
       </esp-web-install-button>
     </div>
-    <div id="installerV1" class="installer hidden">
+    <div id="installV1" class="installer hidden">
       <esp-web-install-button manifest="firmware/manifest-v1.json">
-        <button slot="activate" class="install" disabled>CONNECT &amp; INSTALL</button>
-        <div slot="unsupported" class="warning">Web Serial is not supported. Use Chrome or Edge on desktop.</div>
-        <div slot="not-allowed" class="warning">This installer requires HTTPS.</div>
+        <button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button>
+        <div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div>
+        <div class="browser-warning" slot="not-allowed">HTTPS is required for browser flashing.</div>
       </esp-web-install-button>
     </div>
 
-    <p class="pending">The website is ready. The install button will be enabled when the final firmware binaries are added.</p>
-    <p class="cable">Use a <b>data-capable USB cable</b>. Chrome or Edge desktop recommended.</p>
+    <div class="under-install">
+      <span>DATA-CAPABLE USB CABLE REQUIRED</span>
+      <a id="inlineGuide" href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">OPEN V2 GUIDE ↗</a>
+    </div>
   </div>
 </section>
 
-<section class="how">
-  <div class="section-title"><span>INSTALLATION</span><h2>Four steps. That's it.</h2></div>
-  <div class="steps">
-    <article><i>01</i><h3>Connect AddCam</h3><p>Connect the AddCam ESP32-C3 to your computer using USB.</p></article>
-    <article><i>02</i><h3>Select V1 or V2</h3><p>Choose the hardware version installed in your FPV build.</p></article>
-    <article><i>03</i><h3>Connect & Install</h3><p>Select the ESP32-C3 when your browser asks for a USB device.</p></article>
-    <article><i>04</i><h3>Finish setup</h3><p>Wait for installation to complete, then continue with the AddCam setup guide.</p></article>
+<section class="difference shell">
+  <div class="section-head">
+    <div><div class="eyebrow"><span></span> V1 OR V2?</div><h2>Same AddCam.<br><b>Different OSD path.</b></h2></div>
+    <p id="versionIntro">V2 is the simpler native OSD architecture for Betaflight 2026 and newer.</p>
+  </div>
+
+  <div class="architecture">
+    <div class="arch-card selected-detail">
+      <div class="arch-top"><span id="detailBadge">ADDCAM V2</span><small id="detailSub">NATIVE OSD</small></div>
+      <h3 id="detailTitle">One UART. No VTX passthrough.</h3>
+      <p id="detailText">AddCam sends camera information to Betaflight Custom Messages. Your video transmitter stays connected directly to the flight controller.</p>
+      <div class="spec-grid">
+        <div><small>BETAF﻿LIGHT</small><strong id="detailBf">2026+</strong></div>
+        <div><small>FREE HARDWARE UARTS</small><strong id="detailUart">1</strong></div>
+        <div><small>VIDEO SYSTEMS</small><strong id="detailVideo">HD + Analog</strong></div>
+        <div><small>OSD POSITION</small><strong id="detailOsd">Betaflight OSD tab</strong></div>
+      </div>
+    </div>
+    <div class="signal-card">
+      <small id="diagramLabel">V2 SIGNAL PATH</small>
+      <div id="diagramV2" class="diagram">
+        <div class="node">ADDCAM</div><i>MSP</i><div class="node">FC</div><i>OSD</i><div class="node">VTX</div>
+      </div>
+      <div id="diagramV1" class="diagram hidden">
+        <div class="node">FC</div><i>DISPLAYPORT</i><div class="node accent-node">ADDCAM</div><i>DISPLAYPORT</i><div class="node">VTX</div>
+      </div>
+      <p id="diagramNote">VTX remains directly connected to the flight controller.</p>
+    </div>
+  </div>
+
+  <div class="decision">
+    <span>NOT SURE?</span>
+    <p><b>Betaflight 2026 or newer</b> → AddCam V2 &nbsp;&nbsp; / &nbsp;&nbsp; <b>Betaflight 2025 or older</b> → AddCam V1</p>
   </div>
 </section>
 
+<section class="flow shell">
+  <div class="eyebrow"><span></span> INSTALLATION</div>
+  <div class="flow-title"><h2>Three moves.<br><b>Then fly.</b></h2><p>The browser handles the flashing process. No manual offsets or Arduino IDE are required.</p></div>
+  <div class="timeline">
+    <div class="step"><span>01</span><i></i><h3>CONNECT</h3><p>Plug AddCam into your computer with a USB data cable.</p></div>
+    <div class="step"><span>02</span><i></i><h3>SELECT</h3><p>Choose V1 or V2 to load the matching firmware and guide.</p></div>
+    <div class="step"><span>03</span><i></i><h3>FLASH</h3><p>Select the ESP32-C3 in your browser and install AddCam.</p></div>
+  </div>
+</section>
 
+<section class="docs shell">
+  <div class="section-head docs-head">
+    <div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2>Build it right.<br><b>Wire it once.</b></h2></div>
+    <p>Complete wiring, Betaflight configuration, pairing and first-start instructions for both AddCam generations.</p>
+  </div>
+  <div class="doc-grid">
+    <article class="doc-card doc-v2">
+      <div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div>
+      <div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · HD + Analog · Custom Message OSD</p>
+        <div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div>
+      </div>
+    </article>
+    <article class="doc-card doc-v1">
+      <div class="doc-art"><span>01</span><img src="assets/addcam-logo.svg" alt=""><b>DISPLAY<br>PORT</b></div>
+      <div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V1</h3><p>Betaflight 2025 and older · 2 UARTs · Digital HD · DisplayPort injection</p>
+        <div class="doc-actions"><a href="docs/AddCam-V1-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V1-Installation-Guide.pdf" download>PDF ↓</a></div>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="footer-brand"><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div>
-  <span>Official Firmware Flasher</span>
+<footer class="shell">
+  <div><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div>
+  <span>OFFICIAL FIRMWARE FLASHER</span>
 </footer>
 
 <script>
-const buttons = document.querySelectorAll('.version');
-const title = document.getElementById('selectedTitle');
-const fw = document.getElementById('firmwareName');
-const v1 = document.getElementById('installerV1');
-const v2 = document.getElementById('installerV2');
-
-buttons.forEach(btn => btn.addEventListener('click', () => {
-  buttons.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const isV2 = btn.dataset.version === 'v2';
-  title.textContent = isV2 ? 'AddCam V2' : 'AddCam V1';
-  fw.textContent = isV2 ? 'AddCam V2.0' : 'AddCam V1';
-  v2.classList.toggle('hidden', !isV2);
-  v1.classList.toggle('hidden', isV2);
-}));
+const root=document.documentElement;
+const cards=[...document.querySelectorAll('[data-select]')];
+const data={
+ v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'HD + ANALOG',osd:'BETAFLIGHT',fw:'AddCam V2.0',
+ guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',
+ intro:'V2 is the simpler native OSD architecture for Betaflight 2026 and newer.',
+ badge:'ADDCAM V2',sub:'NATIVE OSD',title:'One UART. No VTX passthrough.',
+ text:'AddCam sends camera information to Betaflight Custom Messages. Your video transmitter stays connected directly to the flight controller.',
+ dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',
+ label:'V2 SIGNAL PATH',note:'VTX remains directly connected to the flight controller.'},
+ v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'DIGITAL HD',osd:'ADDCAM',fw:'AddCam V1',
+ guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',
+ intro:'V1 uses the original DisplayPort architecture for Betaflight 2025 and older.',
+ badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam inside the OSD signal path.',
+ text:'AddCam injects camera information directly into the MSP DisplayPort stream, so it sits between the flight controller and the digital video system.',
+ dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',
+ label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX.'}
+};
+function setVersion(v){
+ root.dataset.version=v; const d=data[v];
+ cards.forEach(c=>c.classList.toggle('active',c.dataset.select===v));
+ const ids={consoleVersion:'console',bfFact:'bf',uartFact:'uart',videoFact:'video',osdFact:'osd',fwName:'fw',
+ versionIntro:'intro',detailBadge:'badge',detailSub:'sub',detailTitle:'title',detailText:'text',
+ detailBf:'dBf',detailUart:'dUart',detailVideo:'dVideo',detailOsd:'dOsd',diagramLabel:'label',diagramNote:'note'};
+ Object.entries(ids).forEach(([id,k])=>document.getElementById(id).textContent=d[k]);
+ const g=document.getElementById('inlineGuide'); g.href=d.guide; g.textContent=d.guideText;
+ document.getElementById('installV1').classList.toggle('hidden',v!=='v1');
+ document.getElementById('installV2').classList.toggle('hidden',v!=='v2');
+ document.getElementById('diagramV1').classList.toggle('hidden',v!=='v1');
+ document.getElementById('diagramV2').classList.toggle('hidden',v!=='v2');
+}
+cards.forEach(c=>c.addEventListener('click',()=>setVersion(c.dataset.select)));
 </script>
-</body>
-</html>
+</body></html>

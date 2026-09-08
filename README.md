@@ -1,16 +1,14 @@
-# AddCam Web Flasher V2.1
+# AddCam Web Flasher V3
 
-Refined AddCam flasher frontend:
-- More compact hero
-- Larger, more prominent flasher panel
-- Neutral V1 / V2 selection
-- Compact four-step installation section
-- Removed redundant V1/V2 explanation section
-- Original AddCam SVG logo and wordmark retained
+Dark AddCam firmware portal with dynamic version theming.
 
-Firmware binaries are intentionally not included yet.
-The install buttons remain disabled until the final ESP32-C3 binaries and flash layout are verified.
+- V2 selection switches the entire UI to orange.
+- V1 selection switches the entire UI to blue.
+- Version-specific technical information changes with the selection.
+- Includes the actual V1 and V2 installation-guide PDFs.
+- Includes View Guide and direct PDF download links.
+- Firmware installation remains deliberately disabled until final verified binaries are added.
 
-Expected later:
-- firmware/AddCam-V2.0-merged.bin
+Expected firmware files:
 - firmware/AddCam-V1-merged.bin
+- firmware/AddCam-V2.0-merged.bin
