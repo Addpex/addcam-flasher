@@ -1,7 +1,12 @@
-# AddCam Web Flasher V5.8
+# AddCam Web Flasher V5.9
 
-Change:
-- Feature selector widened substantially on desktop.
-- All 9 feature items now share the available width instead of clipping around WEB APP / SPECS.
-- Desktop width up to 1120–1160 px.
-- Smaller screens retain horizontal scrolling so labels do not overlap.
+Changes:
+- Removed visible V1 / V2 naming across the website.
+- Product names are now:
+  - AddCam DisplayPort
+  - AddCam Native
+- Internal JS selectors still use v1/v2 only for code stability; users do not see them.
+- Updated comparison labels, flasher cards, docs cards, signal-path labels and guide button text.
+- Feature rail labels shortened for a cleaner product-page look.
+- Feature pills now size to their text instead of squeezing text outside the boxes.
+- Feature rail is wider and scroll-safe at narrower desktop widths.

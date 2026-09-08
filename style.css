@@ -464,3 +464,68 @@ footer{
     padding-right:16px;
   }
 }
+
+
+/* V5.9 — robust feature rail */
+.feature-tabs{
+  width:min(1240px, calc(100vw - 36px));
+  max-width:1240px;
+  margin-left:auto;
+  margin-right:auto;
+  padding:5px;
+  gap:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+}
+.feature-tabs::-webkit-scrollbar{display:none}
+
+.feature-tab{
+  flex:0 0 auto;
+  min-width:max-content;
+  width:auto;
+  padding:0 15px;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  box-sizing:border-box;
+}
+.feature-tab span{
+  display:block;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+  font-size:10px;
+  line-height:1;
+  letter-spacing:.10em;
+}
+
+@media (max-width:1120px){
+  .feature-tabs{
+    justify-content:flex-start;
+    width:calc(100vw - 24px);
+    padding-left:6px;
+    padding-right:6px;
+    scroll-padding-left:6px;
+  }
+  .feature-tab{
+    padding-left:16px;
+    padding-right:16px;
+  }
+}
+
+/* Naming polish */
+.version-card strong{
+  line-height:1.05;
+}
+.version-card small{
+  line-height:1.15;
+}
+.compare-btn{
+  white-space:nowrap;
+}
