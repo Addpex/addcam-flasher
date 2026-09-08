@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080a">
 <title>AddCam — Camera Control System</title>
-<meta name="description" content="AddCam camera control system, firmware flasher, compatibility, interactive OSD and setup guides.">
+<meta name="description" content="AddCam camera control system, browser firmware flasher, compatibility, features and setup guides.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 </head>
 <body>
+
 <div class="motion-bg" aria-hidden="true">
-  <div class="motion-orb orb-a"></div>
-  <div class="motion-orb orb-b"></div>
-  <div class="motion-orb orb-c"></div>
+  <div class="motion-wash wash-a"></div>
+  <div class="motion-wash wash-b"></div>
   <div class="motion-grid"></div>
 </div>
 
@@ -35,16 +35,13 @@
 </div>
 
 <header class="site-nav shell">
-  <a class="brand" href="#top">
-    <img class="brand-icon" src="assets/addcam-logo.svg" alt="">
-    <img class="brand-word" src="assets/addcam-wordmark.svg" alt="AddCam">
-  </a>
+  <a class="brand" href="#top"><img class="brand-icon" src="assets/addcam-logo.svg" alt=""><img class="brand-word" src="assets/addcam-wordmark.svg" alt="AddCam"></a>
   <nav>
-    <a href="#stickcam">STICKCAM</a>
     <a href="#flasher">FLASHER</a>
-    <a href="#osd">OSD</a>
+    <a href="#difference">V1 / V2</a>
+    <a href="#features">FEATURES</a>
     <a href="#cameras">CAMERAS</a>
-    <a href="#app">APP</a>
+    <a href="#docs">GUIDES</a>
   </nav>
   <div class="nav-actions">
     <a class="nav-pill" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE</a>
@@ -60,43 +57,18 @@
     <div>
       <div class="eyebrow"><span></span> ADDCAM · CAMERA CONTROL SYSTEM</div>
       <h1>CONTROL THE CAMERA.<br><b>FROM THE QUAD.</b></h1>
-      <h3>REC. STOP. CAMERA DATA. ONE SYSTEM.</h3>
-      <p>AddCam links your action camera to Betaflight for recording control, camera telemetry, OSD data and browser-based configuration.</p>
+      <p class="hero-lead">Camera control, telemetry and OSD for FPV — directly through Betaflight.</p>
       <div class="hero-status"><i></i> OPEN SOURCE · COMMUNITY DRIVEN</div>
-      <div class="hero-buttons">
-        <a class="primary" href="#flasher">FLASH ADDCAM</a>
-        <a class="secondary" href="#stickcam">SEE STICKCAM</a>
-      </div>
+      <div class="hero-buttons"><a class="primary" href="#flasher">FLASH ADDCAM</a><a class="secondary" href="#features">SEE FEATURES</a></div>
     </div>
   </div>
 </section>
 
-<section id="stickcam" class="feature shell">
-  <div class="feature-copy">
-    <div class="eyebrow"><span></span> STICKCAM</div>
-    <h2>ONE SWITCH.<br><b>TWO CAMERAS.</b></h2>
-    <p class="feature-lead">Control two cameras together from a single pilot input. Start and stop both recording paths with one AUX action — built for dual-camera FPV setups.</p>
-    <div class="feature-tags">
-      <span>DUAL CAMERA</span><span>SYNC REC / STOP</span><span>ONE AUX INPUT</span>
-    </div>
-  </div>
-  <div class="stick-visual">
-    <div class="stick-node source">USER1<small>AUX INPUT</small></div>
-    <div class="stick-node cam cam1">CAM 01<small>REC</small></div>
-    <div class="stick-node cam cam2">CAM 02<small>REC</small></div>
-    <div class="wire wire1"></div>
-    <div class="wire wire2"></div>
-    <div class="travel t1"></div>
-    <div class="travel t2"></div>
-  </div>
-</section>
-
-<section id="flasher" class="section shell">
+<section id="flasher" class="section shell flasher-section">
   <div class="section-head">
     <div><div class="eyebrow"><span></span> OFFICIAL FIRMWARE TOOL</div><h2>CONNECT.<br><b>FLASH. FLY.</b></h2></div>
-    <p>Choose your AddCam generation. Firmware, technical details, guide and the page accent color change with your selection.</p>
+    <p>Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.</p>
   </div>
-
   <div class="console">
     <div class="console-top">
       <div><small>ADDCAM INSTALLER</small><strong id="consoleVersion">V2 · NATIVE OSD</strong></div>
@@ -114,36 +86,30 @@
       <div><small>OSD SETUP</small><strong id="osdFact">BETAFLIGHT</strong></div>
     </div>
     <div class="firmware-line"><div><small>FIRMWARE</small><strong id="fwName">AddCam V2.0</strong></div><span class="pending">BINARY PENDING</span></div>
-    <div id="installV2" class="installer">
-      <esp-web-install-button manifest="firmware/manifest-v2.json">
-        <button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button>
-        <div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div>
-      </esp-web-install-button>
-    </div>
-    <div id="installV1" class="installer hidden">
-      <esp-web-install-button manifest="firmware/manifest-v1.json">
-        <button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button>
-        <div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div>
-      </esp-web-install-button>
-    </div>
+    <div id="installV2" class="installer"><esp-web-install-button manifest="firmware/manifest-v2.json"><button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button><div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div></esp-web-install-button></div>
+    <div id="installV1" class="installer hidden"><esp-web-install-button manifest="firmware/manifest-v1.json"><button class="install-button" slot="activate" disabled><span>CONNECT & INSTALL</span><b>→</b></button><div class="browser-warning" slot="unsupported">Use Chrome or Edge on desktop for Web Serial.</div></esp-web-install-button></div>
     <div class="under-install"><span>DATA-CAPABLE USB CABLE REQUIRED</span><a id="inlineGuide" href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">OPEN V2 GUIDE ↗</a></div>
   </div>
 </section>
 
-<section class="section shell">
+<section id="difference" class="section shell">
   <div class="section-head compact">
     <div><div class="eyebrow"><span></span> V1 OR V2?</div><h2>Same AddCam.<br><b>Different OSD path.</b></h2></div>
-    <p id="versionIntro">V2 sends camera data to Betaflight Custom Messages and needs only one free hardware UART.</p>
+    <div class="compare-switch">
+      <button class="compare-btn" data-select="v1">V1 · DISPLAYPORT</button>
+      <button class="compare-btn active" data-select="v2">V2 · NATIVE OSD</button>
+    </div>
   </div>
-  <div class="architecture">
-    <div class="arch-card">
+
+  <div class="difference-card">
+    <div class="difference-copy">
       <div class="arch-top"><span id="detailBadge">ADDCAM V2</span><small id="detailSub">NATIVE OSD</small></div>
       <h3 id="detailTitle">AddCam talks only to the FC.</h3>
       <p id="detailText">Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller.</p>
       <div class="spec-grid">
         <div><small>BETAFLIGHT</small><strong id="detailBf">2026+</strong></div>
-        <div><small>FREE HARDWARE UARTS</small><strong id="detailUart">1</strong></div>
-        <div><small>VIDEO SYSTEM</small><strong id="detailVideo">HD + Analog</strong></div>
+        <div><small>FREE UARTS</small><strong id="detailUart">1</strong></div>
+        <div><small>VIDEO</small><strong id="detailVideo">HD + Analog</strong></div>
         <div><small>OSD POSITION</small><strong id="detailOsd">Betaflight OSD tab</strong></div>
       </div>
     </div>
@@ -154,62 +120,53 @@
       <p id="diagramNote">VTX stays directly connected to the flight controller.</p>
     </div>
   </div>
-  <div class="decision"><span>NOT SURE?</span><p><b>Betaflight 2026 or newer</b> → AddCam V2 &nbsp;&nbsp;/&nbsp;&nbsp; <b>Betaflight 2025 or older</b> → AddCam V1</p></div>
 </section>
 
-<section id="osd" class="section shell">
-  <div class="section-head">
-    <div><div class="eyebrow"><span></span> LIVE OSD DEMO</div><h2>Your camera.<br><b>In your goggles.</b></h2></div>
-    <p>This demo follows the AddCam V2 four-row Custom Message layout. Toggle drone power and camera recording to see how the actual OSD state changes.</p>
-  </div>
+<section id="features" class="feature-gallery">
+  <div class="shell">
+    <div class="feature-kicker">ADDCAM FEATURES</div>
+    <h2 class="feature-gallery-title">Built for the moment<br>before you arm.</h2>
 
-  <div class="osd-demo">
-    <div class="osd-panel">
-      <div class="osd-header"><span>YOUR OSD</span><span>4 × CUSTOM MESSAGE</span></div>
-      <div class="osd-screen" id="osdScreen">
-        <div class="osd-corners"></div>
-        <div class="osd-lines" id="osdLines">
-          <span id="osdLine1">DJI | STOP | --:--</span>
-          <span id="osdLine2">4K 120 4:3</span>
-          <span id="osdLine3">BAT 87% SD 31M</span>
-          <span id="osdLine4">CAM DJI</span>
+    <div class="feature-media">
+      <img id="featureImage" src="assets/media-placeholder.svg" alt="Feature media placeholder">
+      <div id="osdMini" class="feature-osd hidden">
+        <div class="feature-osd-screen">
+          <span id="miniLine1">DJI | REC | 0:06</span>
+          <span>4K 120 4:3</span>
+          <span>BAT 87% SD 31M</span>
+          <span>CAM DJI</span>
         </div>
-        <div class="osd-off hidden" id="osdOff">NO VIDEO / FC OFF</div>
+        <button id="miniRecToggle">REC / STOP</button>
       </div>
-      <div class="osd-statebar"><i id="recDot"></i><span id="osdStateText">CAMERA READY</span></div>
-      <div class="osd-controls">
-        <button id="powerToggle" class="control active"><small>DRONE</small><strong id="powerLabel">ON</strong></button>
-        <button id="recordToggle" class="control"><small>CAMERA</small><strong id="recordLabel">STOP</strong></button>
-      </div>
-      <p class="osd-note">The simulator mirrors AddCam's current Custom Message structure: camera / REC state / timer, resolution / FPS / aspect, battery / SD time, and camera or preset information.</p>
     </div>
-    <div class="osd-explain">
-      <div class="eyebrow"><span></span> REAL ADDCAM LAYOUT</div>
-      <h3>Not a generic OSD mockup.</h3>
-      <p>V2 writes four Betaflight Custom Messages. Recording time updates while the camera is recording; video mode, battery and remaining SD time occupy their own rows.</p>
-      <div class="osd-key">
-        <div><span>01</span><p><b>CAM / REC / TIMER</b><br>Example: DJI | REC | 0:06</p></div>
-        <div><span>02</span><p><b>VIDEO FORMAT</b><br>Resolution · FPS · Aspect</p></div>
-        <div><span>03</span><p><b>CAMERA STATUS</b><br>Battery · Remaining SD time</p></div>
-        <div><span>04</span><p><b>CAM / PRESET</b><br>Camera label or supported preset</p></div>
-      </div>
+
+    <div class="feature-tabs" role="tablist">
+      <button class="feature-tab active" data-feature="stickcam">STICKCAM</button>
+      <button class="feature-tab" data-feature="arm">RECORD BY ARM</button>
+      <button class="feature-tab" data-feature="presets">GOPRO PRESETS</button>
+      <button class="feature-tab" data-feature="date">DATE SYNC</button>
+      <button class="feature-tab" data-feature="pairing">FAST PAIRING</button>
+      <button class="feature-tab" data-feature="osd">LIVE OSD</button>
+      <button class="feature-tab" data-feature="app">WEB APP</button>
+    </div>
+
+    <div class="feature-detail">
+      <div><h3 id="featureTitle">One switch. Two cameras.</h3><p id="featureText">StickCam starts and stops two paired cameras together from one AUX input — ideal for dual-camera FPV builds.</p></div>
+      <span id="featureMeta">GIF PLACEHOLDER · REPLACE LATER</span>
     </div>
   </div>
 </section>
 
-<section id="cameras" class="section shell">
+<section id="cameras" class="section shell cameras-compact">
   <div class="section-head">
     <div><div class="eyebrow"><span></span> CAMERA COMPATIBILITY</div><h2>Bench tested.<br><b>Clearly marked.</b></h2></div>
-    <p>Verified means physically tested with AddCam. Supported means the protocol path exists but that exact model still needs full bench verification.</p>
+    <p>Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.</p>
   </div>
   <div class="camera-table">
     <div class="table-head"><span>CAMERA</span><span>STATUS</span><span>FAMILY</span></div>
     <div class="camera-row"><strong>DJI Action 2</strong><span class="verified">● VERIFIED</span><span>DJI</span></div>
     <div class="camera-row"><strong>DJI Action 5 Pro</strong><span class="verified">● VERIFIED</span><span>DJI</span></div>
-    <div class="camera-row"><strong>GoPro HERO9</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
-    <div class="camera-row"><strong>GoPro HERO10</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
-    <div class="camera-row"><strong>GoPro HERO11</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
-    <div class="camera-row"><strong>GoPro HERO12</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
+    <div class="camera-row"><strong>GoPro HERO9 / 10 / 11 / 12</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
     <div class="camera-row"><strong>DJI Osmo Nano</strong><span class="supported">● SUPPORTED</span><span>DJI</span></div>
     <div class="camera-row"><strong>DJI Action 4 / Action 6 / Osmo 360</strong><span class="supported">● SUPPORTED</span><span>DJI</span></div>
     <div class="camera-row"><strong>Insta360 X3 / X4</strong><span class="supported">● SUPPORTED</span><span>Insta360</span></div>
@@ -217,142 +174,76 @@
   </div>
 </section>
 
-<section id="app" class="section shell">
-  <div class="section-head">
-    <div><div class="eyebrow"><span></span> ADDCAM WEB APP</div><h2>Configure AddCam.<br><b>Everything in one place.</b></h2></div>
-    <p>Open AddCam WiFi Config Mode with USER3 and manage pairing, recording behavior and supported camera settings directly in your browser.</p>
-  </div>
-
-  <div class="app-real-layout">
-    <div class="app-real-preview">
-      <div class="preview-bar"><span>REAL ADDCAM INTERFACE</span><span>MOBILE / DESKTOP BROWSER</span></div>
-      <img src="assets/addcam-app-real.jpg" alt="Real AddCam Web Interface screenshots">
-      <p>Actual AddCam interface screenshots — no simulated UI.</p>
-    </div>
-
-    <div class="app-features">
-      <div class="eyebrow"><span></span> WEB INTERFACE FEATURES</div>
-      <h3>Setup without reflashing.</h3>
-      <div class="feature-list">
-        <article><span>01</span><div><b>PAIR & RECONNECT</b><p>Scan for supported nearby cameras, pair a new camera and reconnect to the saved one.</p></div></article>
-        <article><span>02</span><div><b>RECORDING CONTROL</b><p>REC / STOP control, AUX / USER1 trigger selection and supported automatic recording behavior.</p></div></article>
-        <article><span>03</span><div><b>CAMERA SETTINGS</b><p>Configure supported resolution, FPS, aspect ratio, stabilization, FOV, ISO and other camera-specific options.</p></div></article>
-        <article><span>04</span><div><b>CAMERA STATUS</b><p>See connection state and camera information directly in the AddCam interface.</p></div></article>
-        <article><span>05</span><div><b>VERSION-SPECIFIC OSD</b><p>V1 OSD settings live in AddCam. V2 sends data to Betaflight Custom Messages and layout is configured in Betaflight.</p></div></article>
-      </div>
-      <p class="app-disclaimer">Available settings depend on the connected camera model and AddCam firmware.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section shell docs">
-  <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2>Build it right.<br><b>Wire it once.</b></h2></div><p>Complete wiring, Betaflight configuration, pairing and first-start instructions for both AddCam generations.</p></div>
+<section id="docs" class="section shell docs">
+  <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2>Build it right.<br><b>Wire it once.</b></h2></div><p>Complete installation guides for both AddCam generations.</p></div>
   <div class="doc-grid">
-    <article class="doc-card doc-v2"><div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · HD + Analog · Custom Message OSD</p><div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
-    <article class="doc-card doc-v1"><div class="doc-art"><span>01</span><img src="assets/addcam-logo.svg" alt=""><b>DISPLAY<br>PORT</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V1</h3><p>Betaflight 2025 and older · 2 UARTs · Digital HD · DisplayPort injection</p><div class="doc-actions"><a href="docs/AddCam-V1-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V1-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
+    <article class="doc-card doc-v2"><div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · Custom Message OSD</p><div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
+    <article class="doc-card doc-v1"><div class="doc-art"><span>01</span><img src="assets/addcam-logo.svg" alt=""><b>DISPLAY<br>PORT</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V1</h3><p>Betaflight 2025 and older · 2 UARTs · DisplayPort injection</p><div class="doc-actions"><a href="docs/AddCam-V1-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V1-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
   </div>
 </section>
 
 <section id="support" class="support shell">
   <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2>Open source.<br><b>Keep it moving.</b></h2></div>
-  <div><p>If AddCam helps your builds, support future development, camera testing and new features.</p><a class="coffee" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener">BUY ME A COFFEE ↗</a><small>Thank you for supporting AddCam development.</small></div>
+  <div><p>Help us test more cameras, improve the firmware and build new features.</p><div class="support-links"><a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a><a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a><a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a></div></div>
 </section>
 </main>
 
-
-<div class="social-dock" aria-label="AddCam links">
-  <a class="social-help" href="https://discord.gg/tZmaCzjHm" target="_blank" rel="noopener"><span>?</span><b>DISCORD</b><small>HELP</small></a>
-  <a href="https://www.instagram.com/addpex.fpv/" target="_blank" rel="noopener"><span>◎</span><b>INSTAGRAM</b><small>@addpex.fpv</small></a>
-  <a class="social-support" href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank" rel="noopener"><span>♥</span><b>SUPPORT</b><small>PAYPAL</small></a>
+<div class="social-dock">
+  <a href="https://discord.gg/tZmaCzjHm" target="_blank"><span>?</span><div><b>DISCORD</b><small>HELP & COMMUNITY</small></div></a>
+  <a href="https://www.instagram.com/addpex.fpv/" target="_blank"><span>◎</span><div><b>INSTAGRAM</b><small>@addpex.fpv</small></div></a>
+  <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank"><span>♥</span><div><b>SUPPORT</b><small>BUY ME A COFFEE</small></div></a>
 </div>
 
 <footer class="shell"><div><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div><span>OPEN SOURCE · COMMUNITY DRIVEN</span></footer>
 
 <script>
 const root=document.documentElement;
-const versionCards=[...document.querySelectorAll('[data-select]')];
-const versionData={
-v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIRECT TO FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',intro:'V2 sends camera data to Betaflight Custom Messages and needs only one free hardware UART.',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam talks only to the FC.',text:'Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',label:'V2 SIGNAL PATH',note:'VTX stays directly connected to the flight controller.'},
-v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'THROUGH ADDCAM',osd:'ADDCAM',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',intro:'V1 uses the original DisplayPort path for Betaflight 2025 and older.',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sits inside the OSD signal path.',text:'AddCam injects camera information directly into the MSP DisplayPort stream between the flight controller and digital video system.',dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX.'}
+const selectors=[...document.querySelectorAll('[data-select]')];
+const data={
+v2:{console:'V2 · NATIVE OSD',bf:'2026+',uart:'1',video:'DIRECT TO FC',osd:'BETAFLIGHT',fw:'AddCam V2.0',guide:'docs/AddCam-V2-Installation-Guide.pdf',guideText:'OPEN V2 GUIDE ↗',badge:'ADDCAM V2',sub:'NATIVE OSD',title:'AddCam talks only to the FC.',text:'Camera information is sent to Betaflight Custom Messages. The VTX remains wired directly to the flight controller.',dBf:'2026+',dUart:'1',dVideo:'HD + Analog',dOsd:'Betaflight OSD tab',label:'V2 SIGNAL PATH',note:'VTX stays directly connected to the flight controller.'},
+v1:{console:'V1 · DISPLAYPORT',bf:'≤2025',uart:'2',video:'THROUGH ADDCAM',osd:'ADDCAM',fw:'AddCam V1',guide:'docs/AddCam-V1-Installation-Guide.pdf',guideText:'OPEN V1 GUIDE ↗',badge:'ADDCAM V1',sub:'DISPLAYPORT',title:'AddCam sits inside the OSD signal path.',text:'AddCam injects camera information directly into the MSP DisplayPort stream between the flight controller and digital video system.',dBf:'2025 and older',dUart:'2',dVideo:'Digital HD',dOsd:'AddCam Web App',label:'V1 SIGNAL PATH',note:'AddCam is wired into the DisplayPort path between FC and VTX.'}
 };
 function setVersion(v){
- root.dataset.version=v; const d=versionData[v];
- versionCards.forEach(c=>c.classList.toggle('active',c.dataset.select===v));
- const map={consoleVersion:'console',bfFact:'bf',uartFact:'uart',videoFact:'video',osdFact:'osd',fwName:'fw',versionIntro:'intro',detailBadge:'badge',detailSub:'sub',detailTitle:'title',detailText:'text',detailBf:'dBf',detailUart:'dUart',detailVideo:'dVideo',detailOsd:'dOsd',diagramLabel:'label',diagramNote:'note'};
- Object.entries(map).forEach(([id,key])=>document.getElementById(id).textContent=d[key]);
+ root.dataset.version=v;const d=data[v];
+ selectors.forEach(c=>c.classList.toggle('active',c.dataset.select===v));
+ const map={consoleVersion:'console',bfFact:'bf',uartFact:'uart',videoFact:'video',osdFact:'osd',fwName:'fw',detailBadge:'badge',detailSub:'sub',detailTitle:'title',detailText:'text',detailBf:'dBf',detailUart:'dUart',detailVideo:'dVideo',detailOsd:'dOsd',diagramLabel:'label',diagramNote:'note'};
+ Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=d[key]});
  const g=document.getElementById('inlineGuide');g.href=d.guide;g.textContent=d.guideText;
- document.getElementById('installV1').classList.toggle('hidden',v!=='v1');
- document.getElementById('installV2').classList.toggle('hidden',v!=='v2');
- document.getElementById('diagramV1').classList.toggle('hidden',v!=='v1');
- document.getElementById('diagramV2').classList.toggle('hidden',v!=='v2');
+ document.getElementById('installV1').classList.toggle('hidden',v!=='v1');document.getElementById('installV2').classList.toggle('hidden',v!=='v2');
+ document.getElementById('diagramV1').classList.toggle('hidden',v!=='v1');document.getElementById('diagramV2').classList.toggle('hidden',v!=='v2');
 }
-versionCards.forEach(c=>c.addEventListener('click',()=>setVersion(c.dataset.select)));
+selectors.forEach(c=>c.addEventListener('click',()=>setVersion(c.dataset.select)));
 
-document.querySelectorAll('.app-tab').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.app-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
- document.querySelectorAll('.app-screen').forEach(s=>s.classList.add('hidden'));
- document.getElementById('screen-'+btn.dataset.screen).classList.remove('hidden');
+const features={
+stickcam:{title:'One switch. Two cameras.',text:'StickCam starts and stops two paired cameras together from one AUX input — ideal for dual-camera FPV builds.',meta:'GIF PLACEHOLDER · REPLACE LATER',media:'placeholder'},
+arm:{title:'Arm the quad. The camera rolls.',text:'AddCam can start recording automatically when the quad arms and stop when it disarms — so recording becomes part of your flight workflow.',meta:'RECORD BY ARM',media:'placeholder'},
+presets:{title:'Switch GoPro presets from your radio.',text:'Store and select supported GoPro presets through AddCam so different shooting modes can become part of your FPV setup.',meta:'GOPRO PRESETS',media:'placeholder'},
+date:{title:'Your GoPro keeps the correct date.',text:'AddCam can synchronize supported GoPro date and time information after reconnecting, avoiding the classic reset-date problem.',meta:'GOPRO DATE / TIME SYNC',media:'placeholder'},
+pairing:{title:'Paired in seconds. Swapped just as fast.',text:'Pair a supported camera once, save it, reconnect automatically on future startups and switch cameras without rebuilding the setup.',meta:'FAST PAIRING & CAMERA SWITCH',media:'placeholder'},
+osd:{title:'The camera reports to your goggles.',text:'AddCam puts camera state, recording timer, video mode, battery and remaining SD time into your Betaflight OSD.',meta:'INTERACTIVE OSD',media:'osd'},
+app:{title:'Configure AddCam from your browser.',text:'Pair cameras, configure recording behavior and adjust supported camera settings through the AddCam Web Interface.',meta:'GIF PLACEHOLDER · REPLACE WITH APP GIF',media:'placeholder'}
+};
+document.querySelectorAll('.feature-tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.feature-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=features[btn.dataset.feature];document.getElementById('featureTitle').textContent=f.title;document.getElementById('featureText').textContent=f.text;document.getElementById('featureMeta').textContent=f.meta;
+ document.getElementById('featureImage').classList.toggle('hidden',f.media==='osd');
+ document.getElementById('osdMini').classList.toggle('hidden',f.media!=='osd');
 }));
 
-let droneOn=true, recording=false, recStarted=0, timerHandle=null;
-const powerToggle=document.getElementById('powerToggle'), recordToggle=document.getElementById('recordToggle');
-function fmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
-function renderOSD(){
- const off=document.getElementById('osdOff'), lines=document.getElementById('osdLines');
- powerToggle.classList.toggle('active',droneOn);
- document.getElementById('powerLabel').textContent=droneOn?'ON':'OFF';
- recordToggle.disabled=!droneOn;
- if(!droneOn){
-   lines.classList.add('dimmed'); off.classList.remove('hidden');
-   document.getElementById('osdStateText').textContent='FC / VIDEO OFF';
-   document.getElementById('recDot').classList.remove('recording');
-   return;
- }
- lines.classList.remove('dimmed'); off.classList.add('hidden');
- recordToggle.classList.toggle('recording',recording);
- document.getElementById('recordLabel').textContent=recording?'REC':'STOP';
- document.getElementById('osdLine1').textContent='DJI | '+(recording?'REC':'STOP')+' | '+(recording?fmt(Math.floor((Date.now()-recStarted)/1000)):'--:--');
- document.getElementById('osdStateText').textContent=recording?'RECORDING':'CAMERA READY';
- document.getElementById('recDot').classList.toggle('recording',recording);
+let miniRec=true, miniStart=Date.now()-6000;
+function miniFmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function renderMini(){
+ document.getElementById('miniLine1').textContent='DJI | '+(miniRec?'REC':'STOP')+' | '+(miniRec?miniFmt(Math.floor((Date.now()-miniStart)/1000)):'--:--');
 }
-powerToggle.addEventListener('click',()=>{droneOn=!droneOn;if(!droneOn)recording=false;renderOSD()});
-recordToggle.addEventListener('click',()=>{if(!droneOn)return;recording=!recording;if(recording)recStarted=Date.now();renderOSD()});
-timerHandle=setInterval(renderOSD,500);
-renderOSD();
+document.getElementById('miniRecToggle').addEventListener('click',()=>{miniRec=!miniRec;if(miniRec)miniStart=Date.now();renderMini()});setInterval(renderMini,500);renderMini();
 
-const welcomeModal=document.getElementById('welcomeModal');
-const welcomeDontShow=document.getElementById('welcomeDontShow');
-function closeWelcome(){
-  if(welcomeDontShow.checked) localStorage.setItem('addcamWelcomeHidden','1');
-  welcomeModal.classList.add('welcome-hidden');
-  document.body.classList.remove('modal-open');
-}
-if(localStorage.getItem('addcamWelcomeHidden')==='1'){
-  welcomeModal.classList.add('welcome-hidden');
-}else{
-  document.body.classList.add('modal-open');
-}
-document.getElementById('welcomeClose').addEventListener('click',closeWelcome);
-document.getElementById('welcomeEnter').addEventListener('click',closeWelcome);
-welcomeModal.addEventListener('click',e=>{ if(e.target===welcomeModal) closeWelcome(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !welcomeModal.classList.contains('welcome-hidden')) closeWelcome(); });
+let lastScroll=window.scrollY;const nav=document.querySelector('.site-nav');
+window.addEventListener('scroll',()=>{const y=window.scrollY,d=y-lastScroll;if(y<40)nav.classList.remove('nav-hidden');else if(d>7)nav.classList.add('nav-hidden');else if(d<-3)nav.classList.remove('nav-hidden');lastScroll=y},{passive:true});
 
-
-let lastScrollY=window.scrollY;
-const smartNav=document.querySelector('.site-nav');
-window.addEventListener('scroll',()=>{
-  const y=window.scrollY;
-  const delta=y-lastScrollY;
-  if(y<40){
-    smartNav.classList.remove('nav-hidden');
-  }else if(delta>7){
-    smartNav.classList.add('nav-hidden');
-  }else if(delta<-3){
-    smartNav.classList.remove('nav-hidden');
-  }
-  lastScrollY=y;
-},{passive:true});
-
+const wm=document.getElementById('welcomeModal'),pref=document.getElementById('welcomeDontShow');
+function closeWelcome(){if(pref.checked)localStorage.setItem('addcamWelcomeHidden','1');wm.classList.add('welcome-hidden');document.body.classList.remove('modal-open')}
+if(localStorage.getItem('addcamWelcomeHidden')==='1')wm.classList.add('welcome-hidden');else document.body.classList.add('modal-open');
+document.getElementById('welcomeClose').addEventListener('click',closeWelcome);document.getElementById('welcomeEnter').addEventListener('click',closeWelcome);wm.addEventListener('click',e=>{if(e.target===wm)closeWelcome()});
 </script>
 </body>
 </html>
