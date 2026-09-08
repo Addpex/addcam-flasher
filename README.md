@@ -1,13 +1,16 @@
-# AddCam Web Flasher V2
+# AddCam Web Flasher V2.1
 
-Website-only stage. Final firmware binaries are intentionally not included yet.
+Refined AddCam flasher frontend:
+- More compact hero
+- Larger, more prominent flasher panel
+- Neutral V1 / V2 selection
+- Compact four-step installation section
+- Removed redundant V1/V2 explanation section
+- Original AddCam SVG logo and wordmark retained
 
-## Later firmware files
+Firmware binaries are intentionally not included yet.
+The install buttons remain disabled until the final ESP32-C3 binaries and flash layout are verified.
+
+Expected later:
 - firmware/AddCam-V2.0-merged.bin
 - firmware/AddCam-V1-merged.bin
-
-The CONNECT & INSTALL buttons are deliberately disabled until the binaries and exact flash layout are verified.
-
-## Upload to GitHub
-Replace the existing repository contents with the contents of this folder.
-Vercel will redeploy automatically from the main branch.
