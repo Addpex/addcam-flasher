@@ -1,7 +1,8 @@
-# AddCam Web Flasher V6.3
+# AddCam Web Flasher V6.4
 
-Change:
-- Support headline is now fully uppercase in both languages.
-- DE: OPEN SOURCE. GEMEINSAM WEITERENTWICKELT.
-- EN: OPEN SOURCE. BUILT TOGETHER.
-- All previous V6.2 fixes retained.
+Fix:
+- SUPPORT eyebrow rebuilt cleanly.
+- Removed the duplicate line before SUPPORT.
+- The remaining single line is vertically centered with the word.
+- Prevented inherited pseudo-elements / old span styling from pushing the line upward.
+- All previous V6.3 changes retained.
