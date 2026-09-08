@@ -1,13 +1,11 @@
-# AddCam Web Flasher V5.6
+# AddCam Web Flasher V5.7
 
-Changes:
-- AddCam logo added as browser-tab favicon.
-- Support/Addpex footer consolidated and ADDPEX capitalization corrected.
-- Four fixed social cards replaced by one expandable HELP menu.
-- Added 8th feature: AUTO RECONNECT.
-- Added compact specifications section.
-- Specs use ESP32-C3 SuperMini approximate board dimensions/weight; manufacturer variants can differ.
-- Camera link: Bluetooth 5 LE; app/config link: 2.4 GHz Wi-Fi.
-- Installation: 30–40 min; difficulty: Medium.
-- OSD: all four Betaflight Custom Message slots; Analog, HDZero, Walksnail, DJI.
-- V1 guide remains before V2.
+Fixes:
+- Removed the standalone Specifications section.
+- Added Specifications as a 9th item in the main feature rail.
+- Added a dedicated in-gallery specifications view.
+- Fixed clipping / broken active state around LIVE OSD and the feature rail.
+- Simplified the Support eyebrow so it no longer collides with the large headline.
+- Kept Addpex integrated into the same support area without a second competing eyebrow.
+- Moved/reserved space for the Help menu so it no longer overlaps footer text.
+- Existing favicon, Help popup, AUTO RECONNECT, DE/EN, V1/V2 and OSD behavior are retained.

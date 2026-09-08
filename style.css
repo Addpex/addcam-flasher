@@ -298,3 +298,127 @@ section{scroll-margin-top:90px}
 .help-panel>a>span{color:var(--accent);font-weight:900}.help-panel b{display:block;font-size:11px;letter-spacing:.14em}.help-panel small{display:block;margin-top:5px;color:var(--muted);font-size:9px;letter-spacing:.12em}
 @media(max-width:900px){.specs-table{grid-template-columns:repeat(2,1fr)}.specs-table>div:nth-child(4n){border-right:1px solid var(--line)}.specs-table>div:nth-child(2n){border-right:0}.specs-table>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.specs-table>div:nth-last-child(-n+2){border-bottom:0}}
 @media(max-width:560px){.specs-table{grid-template-columns:1fr}.specs-table>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.specs-table>div:last-child{border-bottom:0!important}.help-menu{right:12px;bottom:12px}}
+
+
+/* V5.7 layout fixes */
+.support-unified .eyebrow{
+  position:relative;
+  z-index:2;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  min-height:18px;
+}
+.support-unified h2{
+  margin-top:0;
+}
+.support-main{
+  align-items:start;
+}
+.support-main>div:first-child{
+  min-width:0;
+}
+.support-copy{
+  padding-top:30px;
+}
+.addpex-inline{
+  margin-top:56px;
+}
+
+/* Nine feature tabs: no clipping, no broken LIVE OSD pill */
+.feature-tabs{
+  display:flex;
+  gap:4px;
+  align-items:center;
+  width:min(980px,92vw);
+  padding:4px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-padding-inline:16px;
+}
+.feature-tab{
+  flex:0 0 auto;
+  min-width:max-content;
+  padding-left:18px;
+  padding-right:18px;
+}
+.feature-tab.active{
+  position:relative;
+  z-index:2;
+}
+.feature-tab span{
+  white-space:nowrap;
+}
+
+/* Specs now live inside the feature media area */
+.feature-specs-media{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  padding:34px;
+  background:#090b0e;
+}
+.feature-specs-media.hidden{display:none}
+.feature-specs-grid{
+  width:min(760px,90%);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);
+}
+.feature-specs-grid>div{
+  min-height:118px;
+  padding:20px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+}
+.feature-specs-grid>div:nth-child(4n){border-right:0}
+.feature-specs-grid>div:nth-last-child(-n+4){border-bottom:0}
+.feature-specs-grid small{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.14em;
+  font-weight:900;
+}
+.feature-specs-grid strong{
+  font-size:15px;
+  line-height:1.2;
+}
+.feature-specs-osd{
+  margin-top:18px;
+  font:900 12px/1.3 var(--headline-font);
+  letter-spacing:.12em;
+  color:var(--accent);
+}
+
+/* Help button stays clear of footer text */
+body{padding-bottom:88px}
+.help-menu{
+  bottom:26px;
+  right:26px;
+}
+footer{
+  padding-right:180px;
+  min-height:88px;
+}
+
+@media(max-width:900px){
+  .support-main{grid-template-columns:1fr}
+  .support-copy{padding-top:0}
+  .feature-specs-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-specs-grid>div:nth-child(4n){border-right:1px solid var(--line)}
+  .feature-specs-grid>div:nth-child(2n){border-right:0}
+  .feature-specs-grid>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+  .feature-specs-grid>div:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:600px){
+  footer{padding-right:24px;padding-bottom:90px}
+  .help-menu{right:14px;bottom:14px}
+  .feature-specs-grid{grid-template-columns:1fr}
+  .feature-specs-grid>div{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .feature-specs-grid>div:last-child{border-bottom:0!important}
+}
