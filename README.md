@@ -1,14 +1,8 @@
-# AddCam Web Flasher V5.3
+# AddCam Web Flasher V5.4 Cleanup
 
-Fixes:
-- BUY ME A COFFEE is now hard-coded English and is no longer affected by language switching.
-- Navigation and feature tabs are now translated where appropriate.
-- V1/V2 dynamic comparison content now switches language too, not only the static headings.
-- V1/V2 signal-path note, titles, specs, guide link text and OSD setup labels are translated in German.
-- Feature tab labels such as Date Sync and Fast Pairing translate in German.
-- OSD DRONE OFF state now matches the actual AddCam wait-for-FC state:
-  ADDCAM WAIT FC
-  REC --:--
-  VIDEO ---
-  BAT --% SD --
-- REC button is disabled while the drone/FC is off.
+Changes:
+- Documentation order corrected: AddCam V1 first, AddCam V2 second.
+- SUPPORT ADDCAM and Addpex are now one unified section instead of two visually disconnected blocks.
+- Addpex media placeholder retained for the future image/GIF.
+- Thingiverse/Addpex added permanently to the right-side social dock.
+- Existing DE/EN language switching, V1/V2 comparison and corrected OSD-off state retained.

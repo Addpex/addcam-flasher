@@ -15,7 +15,7 @@ tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM ADDCAM',addpexTitle:'MEET ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
 },
 de:{
 navFlasher:'FLASHER',navCompare:'V1 / V2',navFeatures:'FEATURES',navCameras:'KAMERAS',navGuides:'ANLEITUNGEN',
@@ -23,7 +23,7 @@ tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate
 coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'MEHR VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
 }};
 const featureTranslations={
 en:features,
@@ -234,35 +234,49 @@ applyLanguage(savedLang);
 <section id="docs" class="section shell docs">
   <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2><span data-i18n="docsTitle1">Build it right.</span><br><b data-i18n="docsTitle2">Wire it once.</b></h2></div><p><span data-i18n="docsIntro">Complete installation guides for both AddCam generations.</span></p></div>
   <div class="doc-grid">
-    <article class="doc-card doc-v2"><div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · Custom Message OSD</p><div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
+    
     <article class="doc-card doc-v1"><div class="doc-art"><span>01</span><img src="assets/addcam-logo.svg" alt=""><b>DISPLAY<br>PORT</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V1</h3><p>Betaflight 2025 and older · 2 UARTs · DisplayPort injection</p><div class="doc-actions"><a href="docs/AddCam-V1-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V1-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
+    <article class="doc-card doc-v2"><div class="doc-art"><span>02</span><img src="assets/addcam-logo.svg" alt=""><b>NATIVE<br>OSD</b></div><div class="doc-copy"><small>INSTALLATION GUIDE</small><h3>AddCam V2</h3><p>Betaflight 2026+ · 1 UART · Custom Message OSD</p><div class="doc-actions"><a href="docs/AddCam-V2-Installation-Guide.pdf" target="_blank">VIEW GUIDE ↗</a><a href="docs/AddCam-V2-Installation-Guide.pdf" download>PDF ↓</a></div></div></article>
   </div>
 </section>
 
-<section id="support" class="support shell">
-  <div><div class="eyebrow"><span></span> SUPPORT ADDCAM</div><h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Keep it moving.</b></h2></div>
-  <div><p><span data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features.</span></p><div class="support-links"><a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a><a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a><a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a></div></div>
-
-<div class="addpex-promo">
-  <div class="addpex-media">
-    <div class="addpex-placeholder">
-      <span>ADDPEx MEDIA</span>
-      <small>IMAGE / GIF PLACEHOLDER</small>
+<section id="support" class="support shell support-unified">
+  <div class="support-main">
+    <div>
+      <div class="eyebrow"><span></span><span data-i18n="eySupport">SUPPORT ADDCAM</span></div>
+      <h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Keep it moving.</b></h2>
+    </div>
+    <div class="support-copy">
+      <p><span data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features.</span></p>
+      <div class="support-links">
+        <a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a>
+        <a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a>
+        <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank">BUY ME A COFFEE ↗</a>
+      </div>
     </div>
   </div>
-  <div class="addpex-copy">
-    <span class="eyebrow" data-i18n="eyAddpex">MORE FROM ADDCAM</span>
-    <h3 data-i18n="addpexTitle">MEET ADDPEx.</h3>
-    <p data-i18n="addpexText">Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.</p>
-    <a class="primary-btn" href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener" data-i18n="addpexButton">DOWNLOAD ADDPEx FREE ↗</a>
+
+  <div class="addpex-inline">
+    <div class="addpex-media">
+      <div class="addpex-placeholder">
+        <span>ADDPEx</span>
+        <small>IMAGE / GIF PLACEHOLDER</small>
+      </div>
+    </div>
+    <div class="addpex-copy">
+      <span class="eyebrow" data-i18n="eyAddpex">MORE FROM US</span>
+      <h3 data-i18n="addpexTitle">MEET ADDPEx.</h3>
+      <p data-i18n="addpexText">Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.</p>
+      <a class="primary-btn" href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener" data-i18n="addpexButton">DOWNLOAD ADDPEx FREE ↗</a>
+    </div>
   </div>
-</div>
 </section>
 </main>
 
 <div class="social-dock">
   <a href="https://discord.gg/tZmaCzjHm" target="_blank"><span>?</span><div><b>DISCORD</b><small>HELP & COMMUNITY</small></div></a>
   <a href="https://www.instagram.com/addpex.fpv/" target="_blank"><span>◎</span><div><b>INSTAGRAM</b><small>@addpex.fpv</small></div></a>
+  <a href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener"><span>⬡</span><div><b>ADDPEx</b><small>THINGIVERSE</small></div></a>
   <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank"><span>♥</span><div><b>SUPPORT</b><small>BUY ME A COFFEE</small></div></a>
 </div>
 
@@ -347,13 +361,13 @@ en:{
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM ADDCAM',addpexTitle:'MEET ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
 },
 de:{
 coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'MEHR VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
 }};
 const featureTranslations={
 en:features,
