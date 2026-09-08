@@ -1,0 +1,16 @@
+{
+  "name": "AddCam",
+  "version": "2.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "AddCam-V2.0-merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

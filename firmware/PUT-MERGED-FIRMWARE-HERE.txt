@@ -1,0 +1,5 @@
+Put the real merged AddCam ESP32-C3 firmware in this folder as:
+
+AddCam-V2.0-merged.bin
+
+Do not rename it unless you also update manifest.json.

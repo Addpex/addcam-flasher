@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>AddCam Firmware Flasher</title>
+  <meta name="description" content="Install AddCam firmware directly from your browser." />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <script
+    type="module"
+    src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
+  </script>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <span class="brand-c">C</span>
+        <span class="record-dot"></span>
+      </span>
+      <span class="brand-text">AddCam</span>
+    </a>
+
+    <div class="version-pill">
+      <span class="status-dot"></span>
+      <span>V2.0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CAMERA CONTROL SYSTEM</div>
+
+      <h1>
+        Flash AddCam.<br />
+        <span>Ready in seconds.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Install the latest AddCam firmware directly from your browser.
+        No Arduino IDE. No manual flash settings.
+      </p>
+
+      <div class="install-card">
+        <div class="install-topline">
+          <div>
+            <div class="small-label">LATEST STABLE</div>
+            <div class="firmware-name">AddCam V2.0</div>
+          </div>
+          <div class="chip-badge">ESP32-C3</div>
+        </div>
+
+        <esp-web-install-button manifest="./firmware/manifest.json">
+          <button class="install-button" slot="activate">
+            <span class="button-icon">↧</span>
+            INSTALL ADDCAM
+          </button>
+
+          <div class="browser-warning" slot="unsupported">
+            Your browser does not support Web Serial. Use Chrome or Edge on desktop.
+          </div>
+
+          <div class="browser-warning" slot="not-allowed">
+            The flasher must be opened via HTTPS.
+          </div>
+        </esp-web-install-button>
+
+        <p class="usb-note">
+          Connect AddCam with a <strong>data-capable USB cable</strong> before starting.
+        </p>
+      </div>
+
+      <div class="compatibility">
+        <span>Chrome</span>
+        <span class="separator">•</span>
+        <span>Edge</span>
+        <span class="separator">•</span>
+        <span>ESP32-C3</span>
+        <span class="separator">•</span>
+        <span>USB</span>
+      </div>
+    </section>
+
+    <section class="steps-section">
+      <div class="section-heading">
+        <span>INSTALLATION</span>
+        <h2>Four steps. That's it.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-number">01</div>
+          <h3>Connect AddCam</h3>
+          <p>Connect the ESP32-C3 to your computer via USB.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">02</div>
+          <h3>Start installation</h3>
+          <p>Click <strong>Install AddCam</strong> and select the correct USB device.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">03</div>
+          <h3>Flash firmware</h3>
+          <p>The browser installs the complete AddCam firmware automatically.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">04</div>
+          <h3>You're ready</h3>
+          <p>Disconnect USB and continue with the AddCam setup guide.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="info-card">
+        <div>
+          <div class="small-label orange">NEW INSTALL</div>
+          <h3>Clean installation</h3>
+        </div>
+        <p>
+          The installer can erase an existing flash before installing AddCam.
+          Use this for a new module or when you want a completely clean setup.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div>
+          <div class="small-label orange">COMING NEXT</div>
+          <h3>Firmware updates</h3>
+        </div>
+        <p>
+          A separate update path can be added later so camera pairing and saved
+          AddCam settings can be preserved during firmware upgrades.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AddCam · Camera Control System</span>
+    <span class="footer-links">
+      <a href="#" aria-label="Setup guide">Setup Guide</a>
+      <a href="#" aria-label="GitHub">GitHub</a>
+      <a href="#" aria-label="Discord">Discord</a>
+    </span>
+  </footer>
+</body>
+</html>
