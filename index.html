@@ -10,6 +10,29 @@
 <meta name="description" content="AddCam camera control system, browser firmware flasher, compatibility, features and setup guides.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+
+<script>
+(() => {
+  const url = new URL(window.location.href);
+  const trackingParams = [
+    'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',
+    'gclid','fbclid','msclkid','ref','ref_src'
+  ];
+  let changed = false;
+  for (const key of trackingParams) {
+    if (url.searchParams.has(key)) {
+      url.searchParams.delete(key);
+      changed = true;
+    }
+  }
+  if (changed) {
+    const cleanUrl = url.pathname + (url.search ? url.search : '') + url.hash;
+    history.replaceState(null, '', cleanUrl);
+  }
+})();
+</script>
+
+  <link rel="canonical" href="https://addcam-flasher.vercel.app/">
 </head>
 <body>
 

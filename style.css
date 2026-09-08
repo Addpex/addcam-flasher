@@ -531,7 +531,7 @@ footer{
 }
 
 
-/* V6.0 — compact feature rail with equal-width pills */
+
 .feature-tabs{
   width:min(980px, calc(100vw - 40px));
   max-width:980px;
@@ -589,7 +589,7 @@ footer{
 }
 
 
-/* V6.1 — compact bottom footer bar */
+
 footer{
   min-height:0 !important;
   padding-top:18px !important;
@@ -624,7 +624,7 @@ footer small{
 }
 
 
-/* V6.4 — SUPPORT eyebrow: one line only, vertically centered */
+
 .support-eyebrow{
   display:flex !important;
   align-items:center !important;
@@ -660,10 +660,7 @@ footer small{
 }
 
 
-/* =========================================================
-   V6.5 — dedicated TABLET + MOBILE responsive layout
-   Desktop V6.4 styling remains unchanged above 1024px.
-   ========================================================= */
+/* Responsive layout */
 
 /* ---------- TABLET: 601–1024 px ---------- */
 @media (max-width:1024px){

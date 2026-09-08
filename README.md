@@ -1,19 +1,18 @@
-# AddCam Web Flasher V6.5 — Mobile + Tablet
+# AddCam Web Flasher
 
-Based on the frozen V6.4 baseline.
+Official AddCam website and browser-based firmware installation interface.
 
-Responsive overhaul:
-- Dedicated tablet layout up to 1024 px.
-- Dedicated phone layout up to 600 px.
-- Header no longer hides/jumps while scrolling on touch-sized layouts.
-- Desktop navigation is simplified on tablet/phone to prevent overlap.
-- Feature selector becomes a stable equal-size 3×3 grid instead of a horizontal rail.
-- Flasher, Native/DisplayPort comparison, camera list, guides and support sections reflow cleanly.
-- Guide cards stack on phones.
-- Welcome modal fits narrow and short screens.
-- Help menu stays inside the viewport and no longer overlaps footer content.
-- Footer is compact and phone-safe.
-- Landscape-phone handling added.
-- Cleaned the ESP Web Tools script include while preserving the existing flasher behavior.
+## Website
 
-Desktop layout above 1024 px remains based on V6.4.
+https://addcam-flasher.vercel.app/
+
+## AddCam
+
+AddCam connects supported action cameras with Betaflight and provides camera control, telemetry and OSD integration.
+
+Available variants:
+
+- AddCam DisplayPort
+- AddCam Native
+
+The website includes firmware installation, compatibility information, feature documentation and installation guides.
