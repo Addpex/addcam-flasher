@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/svg+xml" href="assets/addcam-favicon.svg">
+<link rel="shortcut icon" href="assets/addcam-favicon.svg">
 <title>AddCam — Camera Control System</title>
 <meta name="description" content="AddCam camera control system, browser firmware flasher, compatibility, features and setup guides.">
 <link rel="stylesheet" href="style.css">
@@ -11,19 +13,19 @@
 const translations={
 en:{
 navFlasher:'FLASHER',navCompare:'V1 / V2',navFeatures:'FEATURES',navCameras:'CAMERAS',navGuides:'GUIDES',
-tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATE SYNC',tabPairing:'FAST PAIRING',tabOsd:'LIVE OSD',tabApp:'WEB APP',
+tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATE SYNC',tabPairing:'FAST PAIRING',tabReconnect:'AUTO RECONNECT',tabOsd:'LIVE OSD',tabApp:'WEB APP',
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Built together.',supportIntro:'Help us test more cameras, improve the firmware and build new features. You can also discover Addpex — our free open-source system of 3D-printed FPV bumpers and protection parts.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT & MORE FROM US',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEX.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEX FREE ↗',eySpecs:'SPECIFICATIONS',specTitle1:'Small board.',specTitle2:'Full control.',specIntro:'Core AddCam hardware and installation details at a glance.',specHardware:'HARDWARE',specWeight:'WEIGHT',specSize:'SIZE',specCamLink:'CAMERA LINK',specAppLink:'APP LINK',specInstall:'INSTALL TIME',specDifficulty:'DIFFICULTY',specOsd:'Uses all 4 Betaflight Custom Message slots · Analog · HDZero · Walksnail · DJI',specNote:'Size and weight refer to the common ESP32-C3 SuperMini board and can vary slightly by manufacturer.'
 },
 de:{
 navFlasher:'FLASHER',navCompare:'V1 / V2',navFeatures:'FEATURES',navCameras:'KAMERAS',navGuides:'ANLEITUNGEN',
-tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATUM & UHRZEIT',tabPairing:'SCHNELLES PAIRING',tabOsd:'LIVE OSD',tabApp:'WEB APP',
+tabStickcam:'STICKCAM',tabArm:'RECORD BY ARM',tabPresets:'GOPRO PRESETS',tabDate:'DATUM & UHRZEIT',tabPairing:'SCHNELLES PAIRING',tabReconnect:'AUTO RECONNECT',tabOsd:'LIVE OSD',tabApp:'WEB APP',
 coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln. Entdecke außerdem Addpex — unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'SUPPORT & MEHR VON UNS',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEX.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEX KOSTENLOS HERUNTERLADEN ↗',eySpecs:'SPEZIFIKATIONEN',specTitle1:'Kleine Platine.',specTitle2:'Volle Kontrolle.',specIntro:'Die wichtigsten AddCam-Hardware- und Einbaudaten auf einen Blick.',specHardware:'HARDWARE',specWeight:'GEWICHT',specSize:'GRÖSSE',specCamLink:'KAMERA-LINK',specAppLink:'APP-LINK',specInstall:'EINBAUZEIT',specDifficulty:'SCHWIERIGKEIT',specOsd:'Nutzt alle 4 Betaflight-Custom-Message-Slots · Analog · HDZero · Walksnail · DJI',specNote:'Größe und Gewicht beziehen sich auf das übliche ESP32-C3-SuperMini-Board und können je nach Hersteller leicht abweichen.'
 }};
 const featureTranslations={
 en:features,
@@ -33,6 +35,7 @@ arm:{title:'Quad armen. Kamera läuft.',text:'Record by Arm macht die Aufnahme z
 presets:{title:'GoPro-Presets über den Sender wechseln.',text:'Speichere unterstützte GoPro-Preset-Konfigurationen und wechsle Aufnahmemodi über AddCam. So kannst du unterschiedliche Auflösungs-, FPS- oder Capture-Setups nutzen, ohne die Kamera zwischen Flügen anzufassen.',meta:'GOPRO PRESETS',media:'placeholder'},
 date:{title:'Deine GoPro behält Datum und Uhrzeit.',text:'Unterstützte GoPros können Datum und Uhrzeit nach Stromwechseln verlieren. AddCam kann die Kamerauhr nach dem Reconnect erneut synchronisieren, damit Dateien korrekt sortiert und mit passenden Zeitstempeln gespeichert werden.',meta:'GOPRO DATUM / UHRZEIT',media:'placeholder'},
 pairing:{title:'In Sekunden gepairt. Genauso schnell gewechselt.',text:'Eine unterstützte Kamera einmal koppeln und AddCam speichert sie für den automatischen Reconnect bei zukünftigen Starts. Der Wechsel auf eine andere unterstützte Kamera ist genauso schnell gedacht — ohne den Flight Controller neu einzurichten.',meta:'SCHNELLES PAIRING & KAMERAWECHSEL',media:'placeholder'},
+reconnect:{title:'Einschalten. AddCam findet deine Kamera.',text:'Nach dem ersten Pairing merkt sich AddCam die gespeicherte Kamera und sucht sie bei zukünftigen Starts automatisch wieder. Im normalen Betrieb ist kein erneutes Pairing nötig; unterstützte Kamerapfade können sich nach dem Einschalten automatisch wieder verbinden.',meta:'AUTO RECONNECT',media:'placeholder'},
 osd:{title:'Die Kamera meldet sich in deiner Brille.',text:'Sieh während des Flugs den tatsächlichen Kamerastatus statt zu raten. AddCam kann Aufnahmezustand und Timer, Videoformat, Kameraakku und verbleibende SD-Aufnahmezeit über den OSD-Pfad deiner AddCam-Version anzeigen.',meta:'INTERAKTIVES OSD',media:'osd'},
 app:{title:'AddCam direkt im Browser konfigurieren.',text:'Öffne den AddCam WiFi Config Mode, um Kameras zu pairen, das Aufnahmeverhalten festzulegen und unterstützte Kameraeinstellungen anzupassen. Für normale Konfigurationsänderungen brauchst du weder Arduino IDE noch einen Firmware-Neubuild.',meta:'GIF-PLATZHALTER · SPÄTER APP-GIF EINSETZEN',media:'placeholder'}
 }};
@@ -56,6 +59,15 @@ function applyLanguage(lang){
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
 const savedLang=localStorage.getItem('addcamLang')||'en';
 applyLanguage(savedLang);
+
+const helpMenu=document.getElementById('helpMenu'),helpToggle=document.getElementById('helpToggle');
+helpToggle.addEventListener('click',()=>{
+ const open=helpMenu.classList.toggle('open');
+ helpToggle.setAttribute('aria-expanded',open?'true':'false');
+ helpToggle.querySelector('i').textContent=open?'×':'+';
+});
+document.addEventListener('click',e=>{if(!helpMenu.contains(e.target)){helpMenu.classList.remove('open');helpToggle.setAttribute('aria-expanded','false');helpToggle.querySelector('i').textContent='+';}});
+
 
 </script>
 </head>
@@ -203,6 +215,7 @@ applyLanguage(savedLang);
       <button class="feature-tab" data-feature="presets"><span data-i18n="tabPresets">GOPRO PRESETS</span></button>
       <button class="feature-tab" data-feature="date"><span data-i18n="tabDate">DATE SYNC</span></button>
       <button class="feature-tab" data-feature="pairing"><span data-i18n="tabPairing">FAST PAIRING</span></button>
+      <button class="feature-tab" data-feature="reconnect"><span data-i18n="tabReconnect">AUTO RECONNECT</span></button>
       <button class="feature-tab" data-feature="osd"><span data-i18n="tabOsd">LIVE OSD</span></button>
       <button class="feature-tab" data-feature="app"><span data-i18n="tabApp">WEB APP</span></button>
     </div>
@@ -231,6 +244,28 @@ applyLanguage(savedLang);
   </div>
 </section>
 
+
+<section id="specifications" class="section shell addcam-specs">
+  <div class="section-head compact">
+    <div>
+      <div class="eyebrow"><span></span><span data-i18n="eySpecs">SPECIFICATIONS</span></div>
+      <h2><span data-i18n="specTitle1">Small board.</span><br><b data-i18n="specTitle2">Full control.</b></h2>
+    </div>
+    <p data-i18n="specIntro">Core AddCam hardware and installation details at a glance.</p>
+  </div>
+  <div class="specs-table">
+    <div><small data-i18n="specHardware">HARDWARE</small><strong>ESP32-C3 SUPERMINI</strong></div>
+    <div><small data-i18n="specWeight">WEIGHT</small><strong>≈ 2.2 g</strong></div>
+    <div><small data-i18n="specSize">SIZE</small><strong>≈ 22.7 × 18 mm</strong></div>
+    <div><small data-i18n="specCamLink">CAMERA LINK</small><strong>BLUETOOTH 5 LE</strong></div>
+    <div><small data-i18n="specAppLink">APP LINK</small><strong>2.4 GHz Wi-Fi</strong></div>
+    <div><small data-i18n="specInstall">INSTALL TIME</small><strong>30–40 MIN</strong></div>
+    <div><small data-i18n="specDifficulty">DIFFICULTY</small><strong>MEDIUM</strong></div>
+    <div class="spec-wide"><small>OSD</small><strong data-i18n="specOsd">Uses all 4 Betaflight Custom Message slots · Analog · HDZero · Walksnail · DJI</strong></div>
+  </div>
+  <p class="spec-note" data-i18n="specNote">Size and weight refer to the common ESP32-C3 SuperMini board and can vary slightly by manufacturer.</p>
+</section>
+
 <section id="docs" class="section shell docs">
   <div class="section-head"><div><div class="eyebrow"><span></span> DOCUMENTATION</div><h2><span data-i18n="docsTitle1">Build it right.</span><br><b data-i18n="docsTitle2">Wire it once.</b></h2></div><p><span data-i18n="docsIntro">Complete installation guides for both AddCam generations.</span></p></div>
   <div class="doc-grid">
@@ -241,13 +276,13 @@ applyLanguage(savedLang);
 </section>
 
 <section id="support" class="support shell support-unified">
-  <div class="support-main">
+  <div class="support-main support-main-single">
     <div>
-      <div class="eyebrow"><span></span><span data-i18n="eySupport">SUPPORT ADDCAM</span></div>
-      <h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Keep it moving.</b></h2>
+      <div class="eyebrow"><span></span><span data-i18n="eySupport">SUPPORT & MORE FROM US</span></div>
+      <h2><span data-i18n="supportTitle1">Open source.</span><br><b data-i18n="supportTitle2">Built together.</b></h2>
     </div>
     <div class="support-copy">
-      <p><span data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features.</span></p>
+      <p data-i18n="supportIntro">Help us test more cameras, improve the firmware and build new features. You can also discover Addpex — our free open-source system of 3D-printed FPV bumpers and protection parts.</p>
       <div class="support-links">
         <a href="https://discord.gg/tZmaCzjHm" target="_blank">DISCORD ↗</a>
         <a href="https://www.instagram.com/addpex.fpv/" target="_blank">INSTAGRAM ↗</a>
@@ -255,29 +290,25 @@ applyLanguage(savedLang);
       </div>
     </div>
   </div>
-
-  <div class="addpex-inline">
-    <div class="addpex-media">
-      <div class="addpex-placeholder">
-        <span>ADDPEx</span>
-        <small>IMAGE / GIF PLACEHOLDER</small>
-      </div>
-    </div>
+  <div class="addpex-inline addpex-merged">
+    <div class="addpex-media"><div class="addpex-placeholder"><span>ADDPEX</span><small>IMAGE / GIF PLACEHOLDER</small></div></div>
     <div class="addpex-copy">
-      <span class="eyebrow" data-i18n="eyAddpex">MORE FROM US</span>
-      <h3 data-i18n="addpexTitle">MEET ADDPEx.</h3>
-      <p data-i18n="addpexText">Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.</p>
-      <a class="primary-btn" href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener" data-i18n="addpexButton">DOWNLOAD ADDPEx FREE ↗</a>
+      <h3 data-i18n="addpexTitle">DISCOVER ADDPEX.</h3>
+      <p data-i18n="addpexText">Addpex is our open-source 3D-printed FPV bumper and protection system, developed with the community and available to download for free.</p>
+      <a class="primary-btn" href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener" data-i18n="addpexButton">DOWNLOAD ADDPEX FREE ↗</a>
     </div>
   </div>
 </section>
 </main>
 
-<div class="social-dock">
-  <a href="https://discord.gg/tZmaCzjHm" target="_blank"><span>?</span><div><b>DISCORD</b><small>HELP & COMMUNITY</small></div></a>
-  <a href="https://www.instagram.com/addpex.fpv/" target="_blank"><span>◎</span><div><b>INSTAGRAM</b><small>@addpex.fpv</small></div></a>
-  <a href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener"><span>⬡</span><div><b>ADDPEx</b><small>THINGIVERSE</small></div></a>
-  <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank"><span>♥</span><div><b>SUPPORT</b><small>BUY ME A COFFEE</small></div></a>
+<div class="help-menu" id="helpMenu">
+  <button class="help-toggle" id="helpToggle" aria-expanded="false"><span>?</span><b>HELP</b><i>+</i></button>
+  <div class="help-panel" id="helpPanel">
+    <a href="https://discord.gg/tZmaCzjHm" target="_blank"><span>?</span><div><b>DISCORD</b><small>HELP & COMMUNITY</small></div></a>
+    <a href="https://www.instagram.com/addpex.fpv/" target="_blank"><span>◎</span><div><b>INSTAGRAM</b><small>@addpex.fpv</small></div></a>
+    <a href="https://www.thingiverse.com/thing:7079770" target="_blank" rel="noopener"><span>⬡</span><div><b>ADDPEX</b><small>THINGIVERSE</small></div></a>
+    <a href="https://www.paypal.com/paypalme/adrianmeixner" target="_blank"><span>♥</span><div><b>SUPPORT</b><small>BUY ME A COFFEE</small></div></a>
+  </div>
 </div>
 
 <footer class="shell"><div><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div><span>OPEN SOURCE · COMMUNITY DRIVEN</span></footer>
@@ -312,12 +343,13 @@ arm:{title:'Arm the quad. The camera rolls.',text:'Record by Arm turns camera re
 presets:{title:'Switch GoPro presets from your radio.',text:'Save supported GoPro preset configurations and switch shooting modes through AddCam. Move between different resolution, frame-rate or capture setups without touching the camera between flights.',meta:'GOPRO PRESETS',media:'placeholder'},
 date:{title:'Your GoPro keeps the correct date.',text:'Supported GoPros can lose date and time after power changes. AddCam can synchronize the camera clock again after reconnecting so files stay correctly ordered and timestamped.',meta:'GOPRO DATE / TIME SYNC',media:'placeholder'},
 pairing:{title:'Paired in seconds. Swapped just as fast.',text:'Pair a supported camera once and AddCam stores it for automatic reconnect on future startups. Changing to another supported camera is designed to be just as quick, with no rebuild of the flight-controller setup.',meta:'FAST PAIRING & CAMERA SWITCH',media:'placeholder'},
+reconnect:{title:'Power up. AddCam finds your camera.',text:'After the first pairing, AddCam remembers the saved camera and automatically searches for it again on future startups. No repeated pairing routine is needed for normal use, and supported camera paths can reconnect automatically after power-up.',meta:'AUTO RECONNECT',media:'placeholder'},
 osd:{title:'The camera reports to your goggles.',text:'See camera state while flying instead of guessing. AddCam can show recording state and timer, video format, camera battery and remaining SD recording time directly through the OSD path used by your AddCam generation.',meta:'INTERACTIVE OSD',media:'osd'},
 app:{title:'Configure AddCam from your browser.',text:'Open AddCam WiFi Config Mode to pair cameras, choose recording behavior and adjust supported camera settings. No Arduino IDE and no firmware rebuild are needed for everyday configuration changes.',meta:'GIF PLACEHOLDER · REPLACE WITH APP GIF',media:'placeholder'}
 };
 document.querySelectorAll('.feature-tab').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('.feature-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
- const f=features[btn.dataset.feature];document.getElementById('featureTitle').textContent=f.title;document.getElementById('featureText').textContent=f.text;document.getElementById('featureMeta').textContent=f.meta;
+ const f=featureTranslations[currentLang||'en'][btn.dataset.feature];document.getElementById('featureTitle').textContent=f.title;document.getElementById('featureText').textContent=f.text;document.getElementById('featureMeta').textContent=f.meta;
  document.getElementById('featureImage').classList.toggle('hidden',f.media==='osd');
  document.getElementById('osdMini').classList.toggle('hidden',f.media!=='osd');
 }));
@@ -361,13 +393,13 @@ en:{
 coffee:'BUY ME A COFFEE',heroTitle1:'CONTROL THE CAMERA.',heroTitle2:'FROM THE QUAD.',heroLead:'Camera control, telemetry and OSD for FPV — directly through Betaflight.',flashAddCam:'FLASH ADDCAM',seeFeatures:'SEE FEATURES',
 flasherTitle1:'CONNECT.',flasherTitle2:'FLASH. FLY.',flasherIntro:'Choose your AddCam generation. Firmware, technical details, guide and the whole accent system update instantly.',selectAddCam:'SELECT YOUR ADDCAM',
 compareTitle1:'Same AddCam.',compareTitle2:'Different OSD path.',featuresTitle1:'Built for the moment',featuresTitle2:'before you arm.',cameraTitle1:'Bench tested.',cameraTitle2:'Clearly marked.',cameraIntro:'Verified means physically tested with AddCam. Supported means the path exists but that exact model still needs full bench verification.',
-docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Keep it moving.',supportIntro:'Help us test more cameras, improve the firmware and build new features.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT ADDCAM',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEx.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEx FREE ↗'
+docsTitle1:'Build it right.',docsTitle2:'Wire it once.',docsIntro:'Complete installation guides for both AddCam generations.',supportTitle1:'Open source.',supportTitle2:'Built together.',supportIntro:'Help us test more cameras, improve the firmware and build new features. You can also discover Addpex — our free open-source system of 3D-printed FPV bumpers and protection parts.',eyFlasher:'OFFICIAL FIRMWARE TOOL',eyCompare:'V1 OR V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'CAMERA COMPATIBILITY',eyDocs:'DOCUMENTATION',eySupport:'SUPPORT & MORE FROM US',eyAddpex:'MORE FROM US',addpexTitle:'DISCOVER ADDPEX.',addpexText:'Addpex is our open-source 3D-printed FPV bumper and protection system. It is built for real FPV setups, continuously developed with the community and available to download for free on Thingiverse.',addpexButton:'DOWNLOAD ADDPEX FREE ↗',eySpecs:'SPECIFICATIONS',specTitle1:'Small board.',specTitle2:'Full control.',specIntro:'Core AddCam hardware and installation details at a glance.',specHardware:'HARDWARE',specWeight:'WEIGHT',specSize:'SIZE',specCamLink:'CAMERA LINK',specAppLink:'APP LINK',specInstall:'INSTALL TIME',specDifficulty:'DIFFICULTY',specOsd:'Uses all 4 Betaflight Custom Message slots · Analog · HDZero · Walksnail · DJI',specNote:'Size and weight refer to the common ESP32-C3 SuperMini board and can vary slightly by manufacturer.'
 },
 de:{
 coffee:'BUY ME A COFFEE',heroTitle1:'STEUERE DIE KAMERA.',heroTitle2:'DIREKT VOM QUAD.',heroLead:'Kamerasteuerung, Telemetrie und OSD für FPV — direkt über Betaflight.',flashAddCam:'ADDCAM FLASHEN',seeFeatures:'FEATURES ANSEHEN',
 flasherTitle1:'VERBINDEN.',flasherTitle2:'FLASHEN. FLIEGEN.',flasherIntro:'Wähle deine AddCam-Generation. Firmware, technische Daten, Anleitung und die komplette Akzentfarbe passen sich direkt an.',selectAddCam:'ADDCAM VERSION WÄHLEN',
 compareTitle1:'Gleiches AddCam.',compareTitle2:'Anderer OSD-Pfad.',featuresTitle1:'Gebaut für den Moment',featuresTitle2:'bevor du armst.',cameraTitle1:'Am echten Setup getestet.',cameraTitle2:'Klar gekennzeichnet.',cameraIntro:'Verified bedeutet: mit AddCam physisch getestet. Supported bedeutet: der Protokollpfad ist vorhanden, das genaue Kameramodell muss aber noch vollständig am Bench verifiziert werden.',
-docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'ADDCAM UNTERSTÜTZEN',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEx.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEx KOSTENLOS HERUNTERLADEN ↗'
+docsTitle1:'Richtig bauen.',docsTitle2:'Einmal verkabeln.',docsIntro:'Komplette Installationsanleitungen für beide AddCam-Generationen.',supportTitle1:'Open Source.',supportTitle2:'Gemeinsam weiterentwickelt.',supportIntro:'Hilf uns, mehr Kameras zu testen, die Firmware zu verbessern und neue Features zu entwickeln. Entdecke außerdem Addpex — unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen.',eyFlasher:'OFFIZIELLES FIRMWARE-TOOL',eyCompare:'V1 ODER V2?',eyFeatures:'ADDCAM FEATURES',eyCameras:'KAMERA-KOMPATIBILITÄT',eyDocs:'DOKUMENTATION',eySupport:'SUPPORT & MEHR VON UNS',eyAddpex:'AUCH VON UNS',addpexTitle:'ENTDECKE ADDPEX.',addpexText:'Addpex ist unser kostenloses Open-Source-System aus 3D-gedruckten FPV-Bumpern und Schutzteilen. Es wird für echte FPV-Builds entwickelt, gemeinsam mit der Community laufend verbessert und kann kostenlos auf Thingiverse heruntergeladen werden.',addpexButton:'ADDPEX KOSTENLOS HERUNTERLADEN ↗',eySpecs:'SPEZIFIKATIONEN',specTitle1:'Kleine Platine.',specTitle2:'Volle Kontrolle.',specIntro:'Die wichtigsten AddCam-Hardware- und Einbaudaten auf einen Blick.',specHardware:'HARDWARE',specWeight:'GEWICHT',specSize:'GRÖSSE',specCamLink:'KAMERA-LINK',specAppLink:'APP-LINK',specInstall:'EINBAUZEIT',specDifficulty:'SCHWIERIGKEIT',specOsd:'Nutzt alle 4 Betaflight-Custom-Message-Slots · Analog · HDZero · Walksnail · DJI',specNote:'Größe und Gewicht beziehen sich auf das übliche ESP32-C3-SuperMini-Board und können je nach Hersteller leicht abweichen.'
 }};
 const featureTranslations={
 en:features,
@@ -377,6 +409,7 @@ arm:{title:'Quad armen. Kamera läuft.',text:'Record by Arm macht die Aufnahme z
 presets:{title:'GoPro-Presets über den Sender wechseln.',text:'Speichere unterstützte GoPro-Preset-Konfigurationen und wechsle Aufnahmemodi über AddCam. So kannst du unterschiedliche Auflösungs-, FPS- oder Capture-Setups nutzen, ohne die Kamera zwischen Flügen anzufassen.',meta:'GOPRO PRESETS',media:'placeholder'},
 date:{title:'Deine GoPro behält Datum und Uhrzeit.',text:'Unterstützte GoPros können Datum und Uhrzeit nach Stromwechseln verlieren. AddCam kann die Kamerauhr nach dem Reconnect erneut synchronisieren, damit Dateien korrekt sortiert und mit passenden Zeitstempeln gespeichert werden.',meta:'GOPRO DATUM / UHRZEIT',media:'placeholder'},
 pairing:{title:'In Sekunden gepairt. Genauso schnell gewechselt.',text:'Eine unterstützte Kamera einmal koppeln und AddCam speichert sie für den automatischen Reconnect bei zukünftigen Starts. Der Wechsel auf eine andere unterstützte Kamera ist genauso schnell gedacht — ohne den Flight Controller neu einzurichten.',meta:'SCHNELLES PAIRING & KAMERAWECHSEL',media:'placeholder'},
+reconnect:{title:'Einschalten. AddCam findet deine Kamera.',text:'Nach dem ersten Pairing merkt sich AddCam die gespeicherte Kamera und sucht sie bei zukünftigen Starts automatisch wieder. Im normalen Betrieb ist kein erneutes Pairing nötig; unterstützte Kamerapfade können sich nach dem Einschalten automatisch wieder verbinden.',meta:'AUTO RECONNECT',media:'placeholder'},
 osd:{title:'Die Kamera meldet sich in deiner Brille.',text:'Sieh während des Flugs den tatsächlichen Kamerastatus statt zu raten. AddCam kann Aufnahmezustand und Timer, Videoformat, Kameraakku und verbleibende SD-Aufnahmezeit über den OSD-Pfad deiner AddCam-Version anzeigen.',meta:'INTERAKTIVES OSD',media:'osd'},
 app:{title:'AddCam direkt im Browser konfigurieren.',text:'Öffne den AddCam WiFi Config Mode, um Kameras zu pairen, das Aufnahmeverhalten festzulegen und unterstützte Kameraeinstellungen anzupassen. Für normale Konfigurationsänderungen brauchst du weder Arduino IDE noch einen Firmware-Neubuild.',meta:'GIF-PLATZHALTER · SPÄTER APP-GIF EINSETZEN',media:'placeholder'}
 }};
@@ -400,6 +433,15 @@ function applyLanguage(lang){
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
 const savedLang=localStorage.getItem('addcamLang')||'en';
 applyLanguage(savedLang);
+
+const helpMenu=document.getElementById('helpMenu'),helpToggle=document.getElementById('helpToggle');
+helpToggle.addEventListener('click',()=>{
+ const open=helpMenu.classList.toggle('open');
+ helpToggle.setAttribute('aria-expanded',open?'true':'false');
+ helpToggle.querySelector('i').textContent=open?'×':'+';
+});
+document.addEventListener('click',e=>{if(!helpMenu.contains(e.target)){helpMenu.classList.remove('open');helpToggle.setAttribute('aria-expanded','false');helpToggle.querySelector('i').textContent='+';}});
+
 
 </script>
 </body>
