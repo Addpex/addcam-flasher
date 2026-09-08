@@ -193,6 +193,7 @@
     <div class="camera-row"><strong>GoPro HERO10</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
     <div class="camera-row"><strong>GoPro HERO11</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
     <div class="camera-row"><strong>GoPro HERO12</strong><span class="verified">● VERIFIED</span><span>GoPro</span></div>
+    <div class="camera-row"><strong>DJI Osmo Nano</strong><span class="supported">● SUPPORTED</span><span>DJI</span></div>
     <div class="camera-row"><strong>DJI Action 4 / Action 6 / Osmo 360</strong><span class="supported">● SUPPORTED</span><span>DJI</span></div>
     <div class="camera-row"><strong>Insta360 X3 / X4</strong><span class="supported">● SUPPORTED</span><span>Insta360</span></div>
     <div class="camera-row"><strong>Sony Alpha</strong><span class="supported">● SUPPORTED</span><span>Sony</span></div>
@@ -201,32 +202,26 @@
 
 <section id="app" class="section shell">
   <div class="section-head">
-    <div><div class="eyebrow"><span></span> ADDCAM WEB APP</div><h2>Configure AddCam.<br><b>From any browser.</b></h2></div>
-    <p>Enter AddCam WiFi Config Mode and manage the connected camera, recording control, OSD and supported camera settings. Try the interactive preview.</p>
+    <div><div class="eyebrow"><span></span> ADDCAM WEB APP</div><h2>Configure AddCam.<br><b>Everything in one place.</b></h2></div>
+    <p>Open AddCam WiFi Config Mode from USER3 and manage pairing, recording behavior and supported camera settings directly in your browser.</p>
   </div>
-  <div class="app-showcase">
-    <div class="app-tabs">
-      <button class="app-tab active" data-screen="camera">CAMERA</button>
-      <button class="app-tab" data-screen="recording">RECORDING</button>
-      <button class="app-tab" data-screen="osdapp">OSD</button>
-      <button class="app-tab" data-screen="settings">SETTINGS</button>
+  <div class="app-product">
+    <div class="app-gif-wrap">
+      <div class="app-gif-label"><span>LIVE APP PREVIEW</span><span>CONNECTING → READY</span></div>
+      <img src="assets/addcam-app-connect.gif" alt="AddCam Web App connecting to a camera">
     </div>
-    <div class="app-device">
-      <div class="app-top"><img src="assets/addcam-wordmark.svg" alt="AddCam"><span>● CONNECTED</span></div>
-      <div id="screen-camera" class="app-screen">
-        <small>CONNECTED CAMERA</small><h3>DJI Action 5 Pro</h3><div class="app-card"><span>STATE</span><strong>READY</strong></div><div class="app-actions"><button>● RECORD</button><button>■ STOP</button></div>
+    <div class="app-features">
+      <div class="eyebrow"><span></span> WEB INTERFACE FEATURES</div>
+      <h3>Setup without reflashing.</h3>
+      <div class="feature-list">
+        <article><span>01</span><div><b>PAIR & RECONNECT</b><p>Scan for nearby supported cameras, pair a new camera and reconnect to the saved camera.</p></div></article>
+        <article><span>02</span><div><b>RECORDING CONTROL</b><p>REC / STOP control, AUX / USER1 trigger selection and supported automatic recording behavior.</p></div></article>
+        <article><span>03</span><div><b>CAMERA SETTINGS</b><p>Configure available video settings such as resolution, FPS, aspect ratio, stabilization, FOV and ISO where supported.</p></div></article>
+        <article><span>04</span><div><b>CAMERA STATUS</b><p>See connection state and camera information without opening the flight-controller configurator.</p></div></article>
+        <article><span>05</span><div><b>VERSION-SPECIFIC OSD</b><p>V1 OSD settings live in AddCam. V2 sends camera data to Betaflight Custom Messages and layout is configured in Betaflight.</p></div></article>
       </div>
-      <div id="screen-recording" class="app-screen hidden">
-        <small>RECORDING CONTROL</small><h3>Trigger</h3><div class="app-list"><div><span>AUX / USER1</span><b>ACTIVE</b></div><div><span>Auto record on ARM</span><b>OFF</b></div><div><span>Stop delay</span><b>0.0 s</b></div></div>
-      </div>
-      <div id="screen-osdapp" class="app-screen hidden">
-        <small>OSD</small><h3>Camera Data</h3><div class="mini-osd"><span>DJI | REC | 0:18</span><span>4K 120 4:3</span><span>BAT 82% SD 31M</span><span>CAM DJI</span></div>
-      </div>
-      <div id="screen-settings" class="app-screen hidden">
-        <small>CAMERA SETTINGS</small><h3>Video</h3><div class="app-list"><div><span>Resolution</span><b>4K</b></div><div><span>Frame Rate</span><b>120 FPS</b></div><div><span>Stabilization</span><b>ON</b></div></div>
-      </div>
+      <p class="app-disclaimer">Available settings depend on the connected camera model and AddCam firmware.</p>
     </div>
-    <div class="app-description"><span>INTERACTIVE PREVIEW</span><h3>Everything in one place.</h3><p>Pair cameras, control recording and adjust supported camera settings from the AddCam Web Interface.</p><p class="muted">Available controls depend on camera model and firmware.</p></div>
   </div>
 </section>
 
@@ -297,6 +292,22 @@ powerToggle.addEventListener('click',()=>{droneOn=!droneOn;if(!droneOn)recording
 recordToggle.addEventListener('click',()=>{if(!droneOn)return;recording=!recording;if(recording)recStarted=Date.now();renderOSD()});
 timerHandle=setInterval(renderOSD,500);
 renderOSD();
+
+let lastScrollY=window.scrollY;
+const smartNav=document.querySelector('.site-nav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const delta=y-lastScrollY;
+  if(y<40){
+    smartNav.classList.remove('nav-hidden');
+  }else if(delta>7){
+    smartNav.classList.add('nav-hidden');
+  }else if(delta<-3){
+    smartNav.classList.remove('nav-hidden');
+  }
+  lastScrollY=y;
+},{passive:true});
+
 </script>
 </body>
 </html>
