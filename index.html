@@ -1,157 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <title>AddCam Firmware Flasher</title>
-  <meta name="description" content="Install AddCam firmware directly from your browser." />
-
-  <link rel="stylesheet" href="./style.css" />
-
-  <script
-    type="module"
-    src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>AddCam Firmware Flasher</title>
+<meta name="description" content="Official browser-based firmware installer for AddCam.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 </head>
-
 <body>
-  <div class="noise"></div>
+<header>
+  <a class="brand" href="#"><img src="assets/addcam-logo.svg" alt=""><img class="wordmark" src="assets/addcam-wordmark.svg" alt="AddCam"></a>
+  <div class="header-tag">CAMERA CONTROL SYSTEM</div>
+</header>
 
-  <header class="site-header">
-    <a class="brand" href="#">
-      <span class="brand-mark">
-        <span class="brand-c">C</span>
-        <span class="record-dot"></span>
-      </span>
-      <span class="brand-text">AddCam</span>
-    </a>
+<main>
+<section class="hero">
+  <div class="kicker">OFFICIAL ADDCAM FLASHER</div>
+  <h1>Install AddCam.<br><span>Directly from your browser.</span></h1>
+  <p class="lead">Choose your AddCam hardware version and install the matching firmware on your ESP32-C3. No Arduino IDE and no manual flash settings required.</p>
 
-    <div class="version-pill">
-      <span class="status-dot"></span>
-      <span>V2.0</span>
+  <div class="flasher">
+    <div class="flasher-head">
+      <div>
+        <div class="label">SELECT HARDWARE VERSION</div>
+        <h2 id="selectedTitle">AddCam V2</h2>
+      </div>
+      <span class="chip">ESP32-C3</span>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow">CAMERA CONTROL SYSTEM</div>
+    <div class="versions">
+      <button class="version active" data-version="v2">
+        <span class="version-top"><b>AddCam V2</b><em>RECOMMENDED</em></span>
+        <span>Betaflight 2026 · Custom Message OSD</span>
+      </button>
+      <button class="version" data-version="v1">
+        <span class="version-top"><b>AddCam V1</b><em>LEGACY</em></span>
+        <span>Inline DJI O3 DisplayPort</span>
+      </button>
+    </div>
 
-      <h1>
-        Flash AddCam.<br />
-        <span>Ready in seconds.</span>
-      </h1>
-
-      <p class="hero-copy">
-        Install the latest AddCam firmware directly from your browser.
-        No Arduino IDE. No manual flash settings.
-      </p>
-
-      <div class="install-card">
-        <div class="install-topline">
-          <div>
-            <div class="small-label">LATEST STABLE</div>
-            <div class="firmware-name">AddCam V2.0</div>
-          </div>
-          <div class="chip-badge">ESP32-C3</div>
-        </div>
-
-        <esp-web-install-button manifest="./firmware/manifest.json">
-          <button class="install-button" slot="activate">
-            <span class="button-icon">↧</span>
-            INSTALL ADDCAM
-          </button>
-
-          <div class="browser-warning" slot="unsupported">
-            Your browser does not support Web Serial. Use Chrome or Edge on desktop.
-          </div>
-
-          <div class="browser-warning" slot="not-allowed">
-            The flasher must be opened via HTTPS.
-          </div>
-        </esp-web-install-button>
-
-        <p class="usb-note">
-          Connect AddCam with a <strong>data-capable USB cable</strong> before starting.
-        </p>
+    <div class="selection">
+      <div>
+        <span class="label">FIRMWARE</span>
+        <strong id="firmwareName">AddCam V2.0</strong>
       </div>
+      <span id="firmwareStatus" class="status">FIRMWARE PENDING</span>
+    </div>
 
-      <div class="compatibility">
-        <span>Chrome</span>
-        <span class="separator">•</span>
-        <span>Edge</span>
-        <span class="separator">•</span>
-        <span>ESP32-C3</span>
-        <span class="separator">•</span>
-        <span>USB</span>
-      </div>
-    </section>
+    <div id="installerV2" class="installer">
+      <esp-web-install-button manifest="firmware/manifest-v2.json">
+        <button slot="activate" class="install" disabled>CONNECT &amp; INSTALL</button>
+        <div slot="unsupported" class="warning">Web Serial is not supported. Use Chrome or Edge on desktop.</div>
+        <div slot="not-allowed" class="warning">This installer requires HTTPS.</div>
+      </esp-web-install-button>
+    </div>
+    <div id="installerV1" class="installer hidden">
+      <esp-web-install-button manifest="firmware/manifest-v1.json">
+        <button slot="activate" class="install" disabled>CONNECT &amp; INSTALL</button>
+        <div slot="unsupported" class="warning">Web Serial is not supported. Use Chrome or Edge on desktop.</div>
+        <div slot="not-allowed" class="warning">This installer requires HTTPS.</div>
+      </esp-web-install-button>
+    </div>
 
-    <section class="steps-section">
-      <div class="section-heading">
-        <span>INSTALLATION</span>
-        <h2>Four steps. That's it.</h2>
-      </div>
+    <p class="pending">The website is ready. The install button will be enabled when the final firmware binaries are added.</p>
+    <p class="cable">Use a <b>data-capable USB cable</b>. Chrome or Edge desktop recommended.</p>
+  </div>
+</section>
 
-      <div class="steps-grid">
-        <article class="step-card">
-          <div class="step-number">01</div>
-          <h3>Connect AddCam</h3>
-          <p>Connect the ESP32-C3 to your computer via USB.</p>
-        </article>
+<section class="how">
+  <div class="section-title"><span>INSTALLATION</span><h2>Four steps. That's it.</h2></div>
+  <div class="steps">
+    <article><i>01</i><h3>Connect AddCam</h3><p>Connect the AddCam ESP32-C3 to your computer using USB.</p></article>
+    <article><i>02</i><h3>Select V1 or V2</h3><p>Choose the hardware version installed in your FPV build.</p></article>
+    <article><i>03</i><h3>Connect & Install</h3><p>Select the ESP32-C3 when your browser asks for a USB device.</p></article>
+    <article><i>04</i><h3>Finish setup</h3><p>Wait for installation to complete, then continue with the AddCam setup guide.</p></article>
+  </div>
+</section>
 
-        <article class="step-card">
-          <div class="step-number">02</div>
-          <h3>Start installation</h3>
-          <p>Click <strong>Install AddCam</strong> and select the correct USB device.</p>
-        </article>
+<section class="difference">
+  <div><span class="label orange">WHICH VERSION?</span><h2>V1 and V2 use different OSD connections.</h2></div>
+  <div class="compare">
+    <article><b>AddCam V2</b><p>Designed for Betaflight 2026. AddCam communicates with the flight controller over one bidirectional MSP UART and writes camera information to Betaflight Custom Messages.</p></article>
+    <article><b>AddCam V1</b><p>Legacy AddCam wiring with inline DJI O3 DisplayPort injection. Choose this only for an AddCam V1 installation.</p></article>
+  </div>
+</section>
+</main>
 
-        <article class="step-card">
-          <div class="step-number">03</div>
-          <h3>Flash firmware</h3>
-          <p>The browser installs the complete AddCam firmware automatically.</p>
-        </article>
+<footer>
+  <div class="footer-brand"><img src="assets/addcam-logo.svg" alt=""><span>AddCam · Camera Control System</span></div>
+  <span>Official Firmware Flasher</span>
+</footer>
 
-        <article class="step-card">
-          <div class="step-number">04</div>
-          <h3>You're ready</h3>
-          <p>Disconnect USB and continue with the AddCam setup guide.</p>
-        </article>
-      </div>
-    </section>
+<script>
+const buttons = document.querySelectorAll('.version');
+const title = document.getElementById('selectedTitle');
+const fw = document.getElementById('firmwareName');
+const v1 = document.getElementById('installerV1');
+const v2 = document.getElementById('installerV2');
 
-    <section class="info-section">
-      <div class="info-card">
-        <div>
-          <div class="small-label orange">NEW INSTALL</div>
-          <h3>Clean installation</h3>
-        </div>
-        <p>
-          The installer can erase an existing flash before installing AddCam.
-          Use this for a new module or when you want a completely clean setup.
-        </p>
-      </div>
-
-      <div class="info-card">
-        <div>
-          <div class="small-label orange">COMING NEXT</div>
-          <h3>Firmware updates</h3>
-        </div>
-        <p>
-          A separate update path can be added later so camera pairing and saved
-          AddCam settings can be preserved during firmware upgrades.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>AddCam · Camera Control System</span>
-    <span class="footer-links">
-      <a href="#" aria-label="Setup guide">Setup Guide</a>
-      <a href="#" aria-label="GitHub">GitHub</a>
-      <a href="#" aria-label="Discord">Discord</a>
-    </span>
-  </footer>
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const isV2 = btn.dataset.version === 'v2';
+  title.textContent = isV2 ? 'AddCam V2' : 'AddCam V1';
+  fw.textContent = isV2 ? 'AddCam V2.0' : 'AddCam V1';
+  v2.classList.toggle('hidden', !isV2);
+  v1.classList.toggle('hidden', isV2);
+}));
+</script>
 </body>
 </html>
