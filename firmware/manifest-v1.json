@@ -1,5 +1,5 @@
 {
-  "name": "AddCam V1",
+  "name": "AddCam DisplayPort",
   "version": "1.0.0",
   "new_install_prompt_erase": true,
   "builds": [
@@ -7,7 +7,7 @@
       "chipFamily": "ESP32-C3",
       "parts": [
         {
-          "path": "AddCam-V1-merged.bin",
+          "path": "AddCam-DisplayPort-merged.bin",
           "offset": 0
         }
       ]

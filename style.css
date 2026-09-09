@@ -1046,3 +1046,13 @@ footer small{
   .hero-content{min-height:430px;padding:42px 0}
   .welcome-card{margin:8px auto}
 }
+
+
+/* Firmware release */
+.pending{
+  border-color:color-mix(in srgb,var(--accent) 42%,transparent);
+  color:var(--accent);
+}
+.install-button:not(:disabled){
+  cursor:pointer;
+}
