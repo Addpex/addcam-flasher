@@ -1056,3 +1056,18 @@ footer small{
 .install-button:not(:disabled){
   cursor:pointer;
 }
+
+/* V6.8 — public source-code downloads */
+.source-code-block{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.source-code-head{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start;margin-bottom:14px}
+.source-code-head>small{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.14em}
+.source-code-head>p{margin:0!important;font-size:13px!important;line-height:1.55!important;color:#8f959f!important}
+.source-code-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.source-card{min-height:78px;padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:#090b0e;text-decoration:none;color:#f2f3f5;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:border-color .2s,background .2s,transform .2s}
+.source-card:hover{transform:translateY(-1px);background:#0d1014}
+.source-card span{display:flex;flex-direction:column;gap:7px}.source-card small{font-size:9px;letter-spacing:.13em;font-weight:900}.source-card b{font-size:14px}
+.source-card i{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.source-displayport small,.source-displayport i{color:#2587ff}.source-displayport:hover{border-color:#2587ff}
+.source-native small,.source-native i{color:#ff6900}.source-native:hover{border-color:#ff6900}
+@media(max-width:1024px){.source-code-links{grid-template-columns:1fr}}
+@media(max-width:600px){.source-code-head{grid-template-columns:1fr;gap:7px}.source-card{min-height:72px}.source-card b{font-size:13px}}
